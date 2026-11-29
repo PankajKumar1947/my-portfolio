@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Portfolio
 
-## Getting Started
+A small, backend-free personal portfolio built with Next.js. Blog posts and notes are pulled directly from **Notion** at build/request time; projects come from a local JSON file. The only server route is the contact form, which sends email over SMTP via Nodemailer.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + React + TypeScript
+- Tailwind CSS + shadcn-style UI primitives
+- Notion API (`@notionhq/client`, `notion-to-md`) for blog + notes
+- Nodemailer for the contact form (no database)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # then fill in the values
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and set:
 
-## Learn More
+| Variable | Purpose |
+| --- | --- |
+| `NOTION_TOKEN` | Notion integration token |
+| `NOTION_BLOG_PAGE_ID` | Notion database/page ID for blog posts |
+| `NOTION_NOTES_PARENT_ID` | Notion parent page ID for notes |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | SMTP credentials for contact email |
+| `CONTACT_EMAIL` | Address that receives contact messages |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (canonical/OG/sitemap) |
 
-To learn more about Next.js, take a look at the following resources:
+The full-stack version of this project (MongoDB, auth, admin dashboard, editors) is preserved on the `fullstack-backup` branch.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Blog posts & notes** — edit them in Notion. The site revalidates every 60 seconds.
+- **Projects** — edit `data/projects.json`. No redeploy of a database required.
+- **Profile & resume** — edit `config/profile.ts`, `data/resume.json`, `data/identity.json`, and `data/site.json`.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev     # development server
+pnpm build   # production build
+pnpm start   # serve production build
+pnpm lint    # eslint
+```

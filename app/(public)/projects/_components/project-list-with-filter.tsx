@@ -49,11 +49,10 @@ export function ProjectListWithFilter({ projects }: ProjectListWithFilterProps) 
             Featured Projects
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
-            {featuredProjects.map((project, index) => (
+            {featuredProjects.map((project) => (
               <ProjectCard
                 key={`featured-${project._id}`}
                 project={project}
-                index={index}
               />
             ))}
           </div>
@@ -76,12 +75,8 @@ export function ProjectListWithFilter({ projects }: ProjectListWithFilterProps) 
         </div>
         {filteredProjects.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard
-                key={project._id.toString()}
-                project={project}
-                index={index}
-              />
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project._id} project={project} />
             ))}
           </div>
         ) : (

@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
-import { ReactQueryProvider } from "@/components/providers/react-query-provider";
 import { siteConfig } from "@/config/site";
 import { profile } from "@/config/profile";
 
@@ -95,27 +94,25 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ReactQueryProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <NextTopLoader
-              color="var(--brand-accent, #faa40b)"
-              initialPosition={0.08}
-              crawlSpeed={200}
-              height={3}
-              crawl={true}
-              showSpinner={false}
-              easing="ease"
-              speed={200}
-              shadow="0 0 10px var(--brand-accent, #faa40b),0 0 5px var(--brand-accent, #faa40b)"
-            />
-            {children}
-          </ThemeProvider>
-        </ReactQueryProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <NextTopLoader
+            color="var(--brand-accent, #faa40b)"
+            initialPosition={0.08}
+            crawlSpeed={200}
+            height={3}
+            crawl={true}
+            showSpinner={false}
+            easing="ease"
+            speed={200}
+            shadow="0 0 10px var(--brand-accent, #faa40b),0 0 5px var(--brand-accent, #faa40b)"
+          />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

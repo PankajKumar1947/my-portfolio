@@ -13,8 +13,6 @@ import {
 } from "@/components/ui/select";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import type { NotionNote, NotionNotePage } from "@/services/notion.service";
-import { useNotePage } from "@/hooks/query/use-note";
-import { Loader } from "@/components/common/loader";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkEmoji from "remark-emoji";
@@ -29,6 +27,7 @@ import { useState } from "react";
 interface NotePageViewerProps {
   note: NotionNote;
   initialPageId: string;
+  content: string;
 }
 
 const CopyButton = ({ content }: { content: string }) => {
@@ -60,7 +59,11 @@ const CopyButton = ({ content }: { content: string }) => {
   );
 };
 
-export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
+export function NotePageViewer({
+  note,
+  initialPageId,
+  content,
+}: NotePageViewerProps) {
   const router = useRouter();
   const sortedPages = [...note?.pages].sort((a, b) => a.order - b.order);
 
@@ -69,11 +72,6 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
 
   const currentPage = sortedPages[safeIndex] as NotionNotePage;
   const totalPages = sortedPages.length;
-
-  const { data: pageContent, isLoading: isLoadingPage } = useNotePage(
-    note?.slug,
-    currentPage?._id as string
-  );
 
   const handlePageChange = (index: number) => {
     const pageId = sortedPages[index]._id?.toString();
@@ -172,11 +170,7 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
         <div className="mx-auto max-w-(--max-width) p-6 sm:p-8 lg:p-10 bg-card rounded-lg border border-border/40 shadow-sm">
           {/* Page content */}
           <div className="min-h-[50vh] flex flex-col justify-start overflow-hidden">
-            {isLoadingPage ? (
-              <div className="flex h-64 items-center justify-center p-8">
-                <Loader />
-              </div>
-            ) : pageContent?.content ? (
+            {content ? (
               <div className="prose dark:prose-invert prose-slate max-w-none 
                 prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-20
                 prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl
@@ -260,7 +254,7 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
                     },
                   }}
                 >
-                  {pageContent.content}
+                  {content}
                 </ReactMarkdown>
               </div>
             ) : (

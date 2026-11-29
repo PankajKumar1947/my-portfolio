@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NotePageViewer } from "../_components/note-page-viewer";
-import { getNotionNoteBySlug } from "@/services/notion.service";
+import {
+  getNotionNoteBySlug,
+  getNotionNotePageContent,
+} from "@/services/notion.service";
 import { profile } from "@/config/profile";
 
 interface NotePageProps {
@@ -46,6 +49,7 @@ export default async function NotePage({ params }: NotePageProps) {
     notFound();
   }
 
-  return <NotePageViewer note={note as any} initialPageId={pageId} />;
-}
+  const content = await getNotionNotePageContent(pageId);
 
+  return <NotePageViewer note={note} initialPageId={pageId} content={content} />;
+}

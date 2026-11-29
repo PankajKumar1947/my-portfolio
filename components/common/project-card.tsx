@@ -8,21 +8,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { IProject } from "@/types/project.types";
-import { motion } from "motion/react";
 
 interface ProjectCardProps {
   project: IProject;
-  index: number;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.4, 0, 0.2, 1] }}
-      className="flex h-full w-full"
-    >
+    <div className="flex h-full w-full">
       <Card className="relative h-full w-full overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-500 hover:border-primary/30 hover:shadow-card-hover active:scale-[0.98]">
         {/* Image placeholder */}
         <div className="relative -mt-6 h-48 overflow-hidden bg-linear-to-br from-primary/20 to-primary/5 transition-transform duration-500 group-hover:scale-105">
@@ -88,6 +81,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </Button>
         </CardFooter>
       </Card>
-    </motion.div>
+    </div>
   );
 }

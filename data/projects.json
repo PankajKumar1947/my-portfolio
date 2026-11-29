@@ -1,0 +1,29 @@
+[
+  {
+    "id": "speaktra",
+    "title": "Speaktra",
+    "description": "A scalable monorepo architecture for web, mobile, and backend services with AI-powered challenge generation.",
+    "tags": "Next.js, NestJS, Expo, Turborepo, MongoDB, BullMQ, Mistral AI",
+    "githubUrl": "https://github.com/PankajKumar1947/speaktra",
+    "liveUrl": "",
+    "featured": true
+  },
+  {
+    "id": "turismo",
+    "title": "Turismo",
+    "description": "AI-powered travel planning platform generating personalized, budget-aware itineraries using multi-agent architecture.",
+    "tags": "React, Node.js, Express, MongoDB, Mistral AI, OSRM, Nominatim",
+    "githubUrl": "https://github.com/PankajKumar1947/Turismo-AI-Powered-Travel-Planning",
+    "liveUrl": "",
+    "featured": true
+  },
+  {
+    "id": "textlo",
+    "title": "TextLo",
+    "description": "A sleek, real-time collaborative text and code playground. Share snippets, ideas, or collaborative notes instantly by just typing a URL.",
+    "tags": "React, Socket.io, Node.js, Express, Tailwind CSS",
+    "githubUrl": "https://github.com/PankajKumar1947/Text-Lo",
+    "liveUrl": "https://text-lo.onrender.com",
+    "featured": false
+  }
+]
