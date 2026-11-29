@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/common/page-header";
 import { InfiniteNotes } from "@/components/common/infinite-notes";
-import { getNotionNotesPaginated } from "@/services/notion.service";
-import { siteConfig } from "@/config/site";
+import { getNotionNotes } from "@/services/notion.service";
+import { siteConfig } from "@/config";
 
 export const metadata: Metadata = {
   title: siteConfig.notes.title,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function NotesPage() {
-  const { notes } = await getNotionNotesPaginated(1, 4);
+  const notes = await getNotionNotes();
 
   return (
     <>

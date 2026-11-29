@@ -3,8 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
-import { siteConfig } from "@/config/site";
-import { profile } from "@/config/profile";
+import { profile, siteConfig } from "@/config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

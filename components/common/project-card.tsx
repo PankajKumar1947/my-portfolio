@@ -17,7 +17,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <div className="flex h-full w-full">
       <Card className="relative h-full w-full overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-500 hover:border-primary/30 hover:shadow-card-hover active:scale-[0.98]">
-        {/* Image placeholder */}
         <div className="relative -mt-6 h-48 overflow-hidden bg-linear-to-br from-primary/20 to-primary/5 transition-transform duration-500 group-hover:scale-105">
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="text-4xl font-bold text-primary/20 transition-all duration-500 group-hover:text-primary/30 group-hover:scale-110">

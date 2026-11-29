@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/common/page-header";
 import { ProjectListWithFilter } from "./_components/project-list-with-filter";
-import { siteConfig } from "@/config/site";
-import { projects } from "@/config/projects";
+import { projects, siteConfig } from "@/config";
 
 export const metadata: Metadata = {
   title: siteConfig.projects.title,

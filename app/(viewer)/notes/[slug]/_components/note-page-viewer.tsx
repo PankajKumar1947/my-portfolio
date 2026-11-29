@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ThemeToggle } from "@/components/common/theme-toggle";
-import type { NotionNote, NotionNotePage } from "@/services/notion.service";
+import type { NotionNote, NotionNotePage } from "@/types/notion.types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkEmoji from "remark-emoji";
@@ -80,10 +80,8 @@ export function NotePageViewer({
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-(--max-width) items-center justify-between px-2">
-          {/* Left: Back button + Note title */}
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" asChild>
               <Link href="/notes">
@@ -95,14 +93,12 @@ export function NotePageViewer({
             </h1>
           </div>
 
-          {/* Right: Page selector + theme toggle */}
           <div className="flex items-center gap-3">
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      {/* Page title + prev/next navigation */}
       <div className="mt-4 flex flex-col items-center gap-2 mx-auto max-w-(--max-width) px-2 w-full">
         <div className="flex w-full items-center justify-between gap-4">
           <div className="flex-1 flex justify-start">
@@ -159,16 +155,13 @@ export function NotePageViewer({
           </div>
         </div>
 
-        {/* Mobile Page Title */}
         <h2 className="sm:hidden text-center text-base font-bold tracking-tight mt-1">
           {currentPage?.title}
         </h2>
       </div>
 
-      {/* Body */}
       <main className="flex-1 m-2">
         <div className="mx-auto max-w-(--max-width) p-6 sm:p-8 lg:p-10 bg-card rounded-lg border border-border/40 shadow-sm">
-          {/* Page content */}
           <div className="min-h-[50vh] flex flex-col justify-start overflow-hidden">
             {content ? (
               <div className="prose dark:prose-invert prose-slate max-w-none 
@@ -271,7 +264,6 @@ export function NotePageViewer({
         </div>
       </main>
 
-      {/* Pagination at the bottom */}
       <footer className="mt-auto py-10 border-t border-border/5 mx-auto max-w-(--max-width)">
         <div className=" px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-2">

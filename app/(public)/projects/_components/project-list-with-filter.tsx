@@ -42,7 +42,6 @@ export function ProjectListWithFilter({ projects }: ProjectListWithFilterProps) 
 
   return (
     <div className="w-full">
-      {/* Featured Projects Section (Show only when no tag is filtered) */}
       {!selectedTag && featuredProjects.length > 0 && (
         <div className="mb-16">
           <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -59,7 +58,6 @@ export function ProjectListWithFilter({ projects }: ProjectListWithFilterProps) 
         </div>
       )}
 
-      {/* All Projects Section */}
       <div className="space-y-8">
         <div className="flex flex-col gap-6">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">

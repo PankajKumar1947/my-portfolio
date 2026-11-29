@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { siteConfig } from "@/config";
 import { getNotionPosts, getNotionNotes } from "@/services/notion.service";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 
-  // Static pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -33,7 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic routes from Notion
   const [blogs, notes] = await Promise.all([
     getNotionPosts(),
     getNotionNotes(),

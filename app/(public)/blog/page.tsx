@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/common/page-header";
 import { InfiniteBlogs } from "@/components/common/infinite-blogs";
 import { getNotionPosts } from "@/services/notion.service";
-import { siteConfig } from "@/config/site";
+import { siteConfig } from "@/config";
 
 export const revalidate = 60;
 

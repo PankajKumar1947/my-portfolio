@@ -5,7 +5,7 @@ import {
   Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { NotionNote } from "@/services/notion.service";
+import type { NotionNote } from "@/types/notion.types";
 import { cn } from "@/lib/utils";
 
 interface NoteCardProps {
@@ -22,7 +22,6 @@ export function NoteCard({ note }: NoteCardProps) {
 
   return (
     <div className="group relative flex min-h-20 items-center overflow-hidden border border-border/40 bg-card transition-all duration-300  rounded-t-2xl rounded-b-2xl rounded-r-2xl">
-      {/* Accent Spine */}
       <div
         className={cn(
           "absolute left-0 top-0 h-full w-1 transition-all duration-300 group-hover:w-1.5",
@@ -32,12 +31,10 @@ export function NoteCard({ note }: NoteCardProps) {
 
       <div className="flex w-full items-center justify-between gap-6 px-6 py-4">
         <div className="flex flex-1 flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-6">
-          {/* Date */}
           <time className="shrink-0 font-mono text-xs uppercase tracking-wider text-muted-foreground/50">
             {createdAt}
           </time>
 
-          {/* Title & Description */}
           <div className="flex flex-col min-w-0">
             <h3 className="line-clamp-1 text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
               {note.title}
@@ -48,7 +45,6 @@ export function NoteCard({ note }: NoteCardProps) {
           </div>
         </div>
 
-        {/* Right side: Meta & Action */}
         <div className="flex items-center gap-5 shrink-0">
           <div className="hidden items-center gap-1.5 font-mono text-sm md:flex">
             <FileText className="h-3 w-3" />

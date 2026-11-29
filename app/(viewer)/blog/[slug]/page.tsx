@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogViewer } from "./_components/blog-viewer";
-import { getNotionPost, type BlogPost } from "@/services/notion.service";
-import { profile } from "@/config/profile";
+import { getNotionPost } from "@/services/notion.service";
+import type { BlogPost } from "@/types/notion.types";
+import { profile } from "@/config";
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;

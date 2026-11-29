@@ -5,9 +5,9 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
-import { profile } from "@/config/profile";
+import { profile } from "@/config";
 import { ThemeToggle } from "@/components/common/theme-toggle";
-import { BlogPost } from "@/services/notion.service";
+import type { BlogPost } from "@/types/notion.types";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -65,7 +65,6 @@ export function BlogViewer({ post }: BlogViewerProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-(--max-width) items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
@@ -85,11 +84,9 @@ export function BlogViewer({ post }: BlogViewerProps) {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 pb-20">
         <div className="mx-auto max-w-(--max-width) px-4 pt-8 sm:px-6 lg:px-8">
           <article className="bg-card/50 backdrop-blur-sm border border-border/50 p-4 sm:p-8 lg:p-12 rounded-3xl overflow-hidden shadow-2xl">
-            {/* Cover Image */}
             {post.coverImage?.url && (
               <div className="relative mb-8 h-[250px] sm:h-[400px] w-full overflow-hidden rounded-2xl shadow-xl">
                 <Image
@@ -102,7 +99,6 @@ export function BlogViewer({ post }: BlogViewerProps) {
               </div>
             )}
 
-            {/* Header */}
             <div className="mb-8 text-center max-w-3xl mx-auto">
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl mb-6 bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
                 {post.title}
@@ -132,7 +128,6 @@ export function BlogViewer({ post }: BlogViewerProps) {
 
             <Separator className="my-10 bg-border/40" />
 
-            {/* Content */}
             <div className="prose dark:prose-invert prose-slate max-w-none 
               prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-20
               prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl
@@ -221,7 +216,6 @@ export function BlogViewer({ post }: BlogViewerProps) {
             </div>
 
             <div className="space-y-12 pt-10">
-              {/* Author Info */}
               <div className="flex flex-col sm:flex-row items-center gap-6 p-8 rounded-3xl bg-muted/20 border border-border/50">
                 <Avatar className="h-20 w-20 border-4 border-primary/10">
                   <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold uppercase">

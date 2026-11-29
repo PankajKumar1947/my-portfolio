@@ -17,16 +17,13 @@ export default function BlogLoading() {
               key={i}
               className="relative overflow-hidden border border-border/40 bg-card/40 backdrop-blur-sm p-6 sm:p-8 rounded-2xl flex flex-col gap-4 min-h-[180px]"
             >
-              {/* Title Skeleton */}
               <Skeleton className="h-6 w-4/5" />
               
-              {/* Brief / Paragraph Skeletons */}
               <div className="space-y-2">
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-5/6" />
               </div>
               
-              {/* Footer Skeleton */}
               <div className="flex items-center justify-between gap-2 pt-2 mt-auto">
                 <div className="flex items-center gap-2">
                   <Skeleton className="h-3 w-16" />

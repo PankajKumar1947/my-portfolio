@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import type { SkillCategory } from "@/config/resume";
+import type { SkillCategory } from "@/types/resume.types";
 import { cn } from "@/lib/utils";
 
 interface SkillBadgeProps {

@@ -5,7 +5,7 @@ import {
   getNotionNoteBySlug,
   getNotionNotePageContent,
 } from "@/services/notion.service";
-import { profile } from "@/config/profile";
+import { profile } from "@/config";
 
 interface NotePageProps {
   params: Promise<{ slug: string; pageId: string }>;

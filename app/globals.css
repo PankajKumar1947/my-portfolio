@@ -79,7 +79,6 @@
     color: var(--primary-foreground);
   }
 
-  /* Custom scrollbar - VS Code style */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -99,14 +98,10 @@
   }
 }
 
-/* Premium Utilities (Simplified for VS Code look) */
-
-/* Gradient text utility - Disabled for VS Code theme but kept for class compatibility */
 .gradient-text {
   color: var(--foreground);
 }
 
-/* Card glow hover effect - Simplified */
 .card-glow {
   transition: background-color var(--duration-normal) var(--ease-smooth);
 }
@@ -115,7 +110,6 @@
   background-color: var(--accent);
 }
 
-/* Premium Glass effect */
 .glass {
   background: var(--card);
   backdrop-filter: blur(12px);
@@ -123,24 +117,14 @@
   border: 1px solid var(--border);
 }
 
-/* Animated gradient border - Disabled for VS Code theme but kept for class compatibility */
 .gradient-border {
   border: 1px solid var(--border);
 }
 
-/* Subtle Hover Lift */
 .hover-lift {
   transition: transform var(--duration-normal) var(--ease-smooth);
 }
 
 .hover-lift:hover {
   transform: translateY(-2px);
-}
-
-/* Remove default padding for BlockNote editor in read-only mode */
-.read-only-editor .bn-editor {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
 }
