@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Github, Linkedin, Twitter, Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import { profile } from "@/config/profile";
+import { profile } from "@/config";
 
 const socialLinks = [
   { icon: Github, href: profile.socials.github, label: "GitHub" },
@@ -15,7 +15,6 @@ export function Footer() {
     <footer className="">
       <div className="mx-auto max-w-(--max-width) border-t border-border/40 px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-          {/* Logo & tagline */}
           <div className="text-center md:text-left">
             <Link
               href="/"
@@ -28,7 +27,6 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Social Links */}
           <div className="flex items-center gap-3">
             {socialLinks.map((social) => (
               <a

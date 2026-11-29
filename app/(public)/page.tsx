@@ -1,14 +1,11 @@
-import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Briefcase, GraduationCap, Phone, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeading } from "@/components/common/section-heading";
 import { TechStackGrid } from "@/components/common/tech-stack-grid";
-import { profile } from "@/config/profile";
-import { skillCategories, experiences, educations } from "@/config/resume";
+import { profile, skillCategories, experiences, educations, siteConfig } from "@/config";
 import { ContactForm } from "./_components/contact-form";
 import { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: siteConfig.name,
@@ -19,9 +16,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ─── Hero Section ─── */}
       <section className="relative flex min-h-[85vh] items-center overflow-hidden pt-24 lg:pt-32">
-        {/* Background decorations */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute top-1/4 -left-32 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
           <div className="absolute right-0 bottom-1/4 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
@@ -29,7 +24,6 @@ export default function HomePage() {
 
         <div className="relative mx-auto w-full max-w-(--max-width) px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            {/* Left Column: Text Content */}
             <div className="max-w-2xl order-2 lg:order-1">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-muted/50 px-4 py-1.5">
                 <span className="relative flex h-2 w-2">
@@ -79,14 +73,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Profile Picture */}
             <div className="relative mx-auto lg:ml-auto lg:mr-0 max-w-72 sm:max-w-96 lg:max-w-112.5 order-1 lg:order-2">
               <div className="relative aspect-square">
-                {/* Decorative background elements for image */}
                 <div className="absolute -inset-4 rounded-full bg-linear-to-tr from-primary/20 via-transparent to-primary/10 blur-2xl" />
                 <div className="absolute inset-0 rounded-full border border-primary/10 bg-muted/30" />
 
-                {/* Main Image Container */}
                 <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-border/50 bg-card shadow-2xl">
                   <img
                     src={profile.profileImage}
@@ -94,11 +85,9 @@ export default function HomePage() {
                     className="h-full w-full object-cover grayscale-[0.2] transition-all hover:grayscale-0 duration-500"
                   />
 
-                  {/* Subtle overlay */}
                   <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent pointer-none" />
                 </div>
 
-                {/* Optional: Design accent */}
                 <div className="absolute -bottom-6 -right-6 h-32 w-32 rounded-full border border-primary/20 bg-background/50 backdrop-blur-md hidden lg:flex items-center justify-center p-6">
                   <div className="text-center">
                     <p className="text-2xl font-bold gradient-text">
@@ -113,7 +102,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Experience Section ─── */}
       <section className="pt-20">
         <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -169,7 +157,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Skills Section ─── */}
       <section className="pt-20">
         <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -180,7 +167,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Education Section ─── */}
       <section className="py-20">
         <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -213,7 +199,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Contact Section ─── */}
       <section id="contact" className="py-20">
         <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -225,7 +210,6 @@ export default function HomePage() {
           <Card className="border-border/50 bg-card overflow-hidden">
             <CardContent className="p-0">
               <div className="grid lg:grid-cols-2 lg:items-stretch">
-                {/* Left Side: Contact Info */}
                 <div className="p-6 lg:p-10  lg:border-b-0 lg:border-r border-border/50 space-y-8 order-2 lg:order-1">
 
                   <div className="">
@@ -293,7 +277,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Right Side: Contact Form */}
                 <div className="p-4 lg:p-8 order-1 lg:order-2">
                   <ContactForm />
                 </div>

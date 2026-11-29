@@ -12,9 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ThemeToggle } from "@/components/common/theme-toggle";
-import type { NotionNote, NotionNotePage } from "@/services/notion.service";
-import { useNotePage } from "@/hooks/query/use-note";
-import { Loader } from "@/components/common/loader";
+import type { NotionNote, NotionNotePage } from "@/types/notion.types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkEmoji from "remark-emoji";
@@ -29,6 +27,7 @@ import { useState } from "react";
 interface NotePageViewerProps {
   note: NotionNote;
   initialPageId: string;
+  content: string;
 }
 
 const CopyButton = ({ content }: { content: string }) => {
@@ -60,7 +59,11 @@ const CopyButton = ({ content }: { content: string }) => {
   );
 };
 
-export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
+export function NotePageViewer({
+  note,
+  initialPageId,
+  content,
+}: NotePageViewerProps) {
   const router = useRouter();
   const sortedPages = [...note?.pages].sort((a, b) => a.order - b.order);
 
@@ -70,11 +73,6 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
   const currentPage = sortedPages[safeIndex] as NotionNotePage;
   const totalPages = sortedPages.length;
 
-  const { data: pageContent, isLoading: isLoadingPage } = useNotePage(
-    note?.slug,
-    currentPage?._id as string
-  );
-
   const handlePageChange = (index: number) => {
     const pageId = sortedPages[index]._id?.toString();
     router.push(`/notes/${note.slug}/${pageId}`);
@@ -82,10 +80,8 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-(--max-width) items-center justify-between px-2">
-          {/* Left: Back button + Note title */}
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="icon" asChild>
               <Link href="/notes">
@@ -97,14 +93,12 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
             </h1>
           </div>
 
-          {/* Right: Page selector + theme toggle */}
           <div className="flex items-center gap-3">
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      {/* Page title + prev/next navigation */}
       <div className="mt-4 flex flex-col items-center gap-2 mx-auto max-w-(--max-width) px-2 w-full">
         <div className="flex w-full items-center justify-between gap-4">
           <div className="flex-1 flex justify-start">
@@ -161,22 +155,15 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
           </div>
         </div>
 
-        {/* Mobile Page Title */}
         <h2 className="sm:hidden text-center text-base font-bold tracking-tight mt-1">
           {currentPage?.title}
         </h2>
       </div>
 
-      {/* Body */}
       <main className="flex-1 m-2">
         <div className="mx-auto max-w-(--max-width) p-6 sm:p-8 lg:p-10 bg-card rounded-lg border border-border/40 shadow-sm">
-          {/* Page content */}
           <div className="min-h-[50vh] flex flex-col justify-start overflow-hidden">
-            {isLoadingPage ? (
-              <div className="flex h-64 items-center justify-center p-8">
-                <Loader />
-              </div>
-            ) : pageContent?.content ? (
+            {content ? (
               <div className="prose dark:prose-invert prose-slate max-w-none 
                 prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-20
                 prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl
@@ -260,7 +247,7 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
                     },
                   }}
                 >
-                  {pageContent.content}
+                  {content}
                 </ReactMarkdown>
               </div>
             ) : (
@@ -277,7 +264,6 @@ export function NotePageViewer({ note, initialPageId }: NotePageViewerProps) {
         </div>
       </main>
 
-      {/* Pagination at the bottom */}
       <footer className="mt-auto py-10 border-t border-border/5 mx-auto max-w-(--max-width)">
         <div className=" px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-2">

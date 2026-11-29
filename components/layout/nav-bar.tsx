@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { cn } from "@/lib/utils";
-import { profile } from "@/config/profile";
+import { profile } from "@/config";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -24,7 +24,6 @@ export function Navbar() {
   return (
     <header className="fixed top-0 right-0 left-0 z-50 bg-background">
       <nav className="mx-auto flex py-2 mt-1 max-w-(--max-width) items-center justify-between px-4 sm:px-6 lg:px-8 glass rounded-2xl">
-        {/* Logo */}
         <Link
           href="/"
           className="gradient-text text-xl font-bold tracking-tight"
@@ -32,7 +31,6 @@ export function Navbar() {
           &lt;{profile.logoText} /&gt;
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
             <Link
@@ -53,11 +51,9 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Right side */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
 
-          {/* Mobile hamburger */}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon" className="h-9 w-9">

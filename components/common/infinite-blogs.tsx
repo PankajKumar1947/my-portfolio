@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { BlogCard } from "./blog-card";
-import type { BlogPost } from "@/services/notion.service";
+import type { BlogPost } from "@/types/notion.types";
 import { Loader } from "./loader";
 
 interface InfiniteBlogsProps {

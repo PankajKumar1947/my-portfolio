@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BlogPost } from "@/services/notion.service";
+import type { BlogPost } from "@/types/notion.types";
 import { motion } from "motion/react";
 import { Card } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
