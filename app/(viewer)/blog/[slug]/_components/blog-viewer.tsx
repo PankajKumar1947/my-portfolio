@@ -19,7 +19,8 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { Copy, Check, Clock } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
 
 interface BlogViewerProps {
   post: BlogPost;
@@ -55,6 +56,13 @@ const CopyButton = ({ content }: { content: string }) => {
 };
 
 export function BlogViewer({ post }: BlogViewerProps) {
+  useEffect(() => {
+    track("blog_view", {
+      slug: post.slug,
+      title: post.title,
+    });
+  }, [post.slug, post.title]);
+
   const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",

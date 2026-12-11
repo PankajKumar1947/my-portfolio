@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css";
 import { profile, siteConfig } from "@/config";
@@ -112,6 +113,7 @@ export default function RootLayout({
           />
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

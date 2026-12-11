@@ -22,7 +22,8 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
 
 interface NotePageViewerProps {
   note: NotionNote;
@@ -72,6 +73,15 @@ export function NotePageViewer({
 
   const currentPage = sortedPages[safeIndex] as NotionNotePage;
   const totalPages = sortedPages.length;
+
+  useEffect(() => {
+    track("note_view", {
+      slug: note.slug,
+      title: note.title,
+      pageId: initialPageId,
+      pageTitle: currentPage?.title ?? "",
+    });
+  }, [note.slug, note.title, initialPageId, currentPage?.title]);
 
   const handlePageChange = (index: number) => {
     const pageId = sortedPages[index]._id?.toString();
