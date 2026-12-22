@@ -5,7 +5,7 @@
     "description": "A scalable monorepo architecture for web, mobile, and backend services with AI-powered challenge generation.",
     "tags": "Next.js, NestJS, Expo, Turborepo, MongoDB, BullMQ, Mistral AI",
     "githubUrl": "https://github.com/PankajKumar1947/speaktra",
-    "liveUrl": "",
+    "liveUrl": "https://speaktra.vercel.app",
     "featured": true
   },
   {
@@ -23,7 +23,7 @@
     "description": "A sleek, real-time collaborative text and code playground. Share snippets, ideas, or collaborative notes instantly by just typing a URL.",
     "tags": "React, Socket.io, Node.js, Express, Tailwind CSS",
     "githubUrl": "https://github.com/PankajKumar1947/Text-Lo",
-    "liveUrl": "https://text-lo.onrender.com",
+    "liveUrl": "https://textlo.onrender.com",
     "featured": false
   }
 ]
