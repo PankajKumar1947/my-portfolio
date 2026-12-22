@@ -1,14 +1,11 @@
 :root {
   /* ---- Brand Accent Gradient ---- */
-  --gradient-primary: linear-gradient(135deg, #003566, #0c3370, #faa40b);
-  --gradient-text: linear-gradient(135deg, #003566, #0c3370);
-  --gradient-subtle: linear-gradient(135deg, rgba(0, 53, 102, 0.08), rgba(12, 51, 112, 0.08));
 
   /* ---- Brand Colors ---- */
-  --brand-primary: #003566;
-  --brand-primary-light: #0c3370;
-  --brand-secondary: #0c3370;
-  --brand-accent: #faa40b;
+  --brand-primary: #1c1c1a;
+  --brand-primary-light: #595953;
+  --brand-secondary: #595953;
+  --brand-accent: #ed501a;
   --brand-success: #22c55e;
   --brand-warning: #f59e0b;
   --brand-info: #06b6d4;
@@ -24,8 +21,8 @@
   --space-4xl: 6rem;
 
   /* ---- Typography ---- */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --text-xs: 0.75rem;
@@ -41,8 +38,8 @@
   /* ---- Shadows & Glows ---- */
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
-  --shadow-glow: 0 0 20px rgba(0, 53, 102, 0.15);
-  --shadow-glow-strong: 0 0 40px rgba(0, 53, 102, 0.25);
+  --shadow-glow: 0 0 20px rgba(237, 80, 26, 0.15);
+  --shadow-glow-strong: 0 0 40px rgba(237, 80, 26, 0.25);
 
   /* ---- Border Radius ---- */
   --radius-card: 1rem;
@@ -61,25 +58,25 @@
   --nav-height: 4rem;
 
   /* ---- Theme Variables (Light) ---- */
-  --background: oklch(97.092% 0.00104 11.343);
-  --foreground: oklch(0.2435 0 0);
-  --card: oklch(0.9911 0 0);
-  --card-foreground: oklch(0.2435 0 0);
+  --background: #fcfaf6;
+  --foreground: #1c1c1a;
+  --card: #fffefa;
+  --card-foreground: #1c1c1a;
   --popover: oklch(0.9911 0 0);
   --popover-foreground: oklch(0.2435 0 0);
-  --primary: oklch(0.4341 0.0392 41.9938);
+  --primary: #bf3d10;
   --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9200 0.0651 74.3695);
+  --secondary: #fbe5d9;
   --secondary-foreground: oklch(0.3499 0.0685 40.8288);
-  --muted: oklch(0.9521 0 0);
-  --muted-foreground: oklch(0.5032 0 0);
-  --accent: oklch(0.9310 0 0);
+  --muted: #f4f0e9;
+  --muted-foreground: #595953;
+  --accent: #f3efe8;
   --accent-foreground: oklch(0.2435 0 0);
   --destructive: oklch(0.6271 0.1936 33.3390);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.8822 0 0);
-  --input: oklch(0.8822 0 0);
-  --ring: oklch(0.4341 0.0392 41.9938);
+  --border: #dedbd5;
+  --input: #d0cec9;
+  --ring: #bf3d10;
   --chart-1: oklch(0.4341 0.0392 41.9938);
   --chart-2: oklch(0.9200 0.0651 74.3695);
   --chart-3: oklch(0.9310 0 0);
@@ -112,10 +109,10 @@
   --card-foreground: oklch(0.9491 0 0);
   --popover: oklch(0.2134 0 0);
   --popover-foreground: oklch(0.9491 0 0);
-  --primary: oklch(0.9247 0.0524 66.1732);
+  --primary: #ff9466;
   --primary-foreground: oklch(0.2029 0.0240 200.1962);
   --secondary: oklch(0.3163 0.0190 63.6992);
-  --secondary-foreground: oklch(0.9247 0.0524 66.1732);
+  --secondary-foreground: #ff9466;
   --muted: oklch(0.2520 0 0);
   --muted-foreground: oklch(0.7699 0 0);
   --accent: oklch(0.2850 0 0);
@@ -124,8 +121,8 @@
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.35 0.01 91.7467);
   --input: oklch(0.4017 0 0);
-  --ring: oklch(0.9247 0.0524 66.1732);
-  --chart-1: oklch(0.9247 0.0524 66.1732);
+  --ring: #ff9466;
+  --chart-1: #ff9466;
   --chart-2: oklch(0.3163 0.0190 63.6992);
   --chart-3: oklch(0.2850 0 0);
   --chart-4: oklch(0.3481 0.0219 67.0001);
@@ -141,10 +138,7 @@
 
   --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.5);
   --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 15px rgba(0, 122, 204, 0.2);
-  --shadow-glow-strong: 0 0 30px rgba(0, 122, 204, 0.35);
+  --shadow-glow: 0 0 15px rgba(237, 80, 26, 0.2);
+  --shadow-glow-strong: 0 0 30px rgba(237, 80, 26, 0.35);
 
-  --gradient-text: linear-gradient(135deg, #007acc, #4fc1ff);
-  --gradient-primary: linear-gradient(135deg, #007acc, #005a9e, #f59e0b);
-  --gradient-subtle: linear-gradient(135deg, rgba(0, 122, 204, 0.1), rgba(0, 90, 158, 0.1));
 }

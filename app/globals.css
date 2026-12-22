@@ -7,6 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-brand: var(--brand-accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -59,19 +60,37 @@
   --shadow-2xl: var(--shadow-2xl);
 }
 
+@theme {
+  --animate-trace-line: trace-line linear both;
+  --animate-mark-role: mark-role linear both;
+
+  @keyframes trace-line {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes mark-role {
+    from {
+      color: var(--border);
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
   body {
-    @apply bg-background text-foreground antialiased font-sans;
-    position: relative;
-    min-height: 100vh;
+    @apply relative min-h-screen bg-background font-sans text-foreground antialiased;
   }
 
   html {
-    scroll-behavior: smooth;
+    @apply motion-safe:scroll-smooth;
   }
 
   ::selection {
@@ -96,35 +115,4 @@
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(100, 100, 100, 0.7);
   }
-}
-
-.gradient-text {
-  color: var(--foreground);
-}
-
-.card-glow {
-  transition: background-color var(--duration-normal) var(--ease-smooth);
-}
-
-.card-glow:hover {
-  background-color: var(--accent);
-}
-
-.glass {
-  background: var(--card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-}
-
-.gradient-border {
-  border: 1px solid var(--border);
-}
-
-.hover-lift {
-  transition: transform var(--duration-normal) var(--ease-smooth);
-}
-
-.hover-lift:hover {
-  transform: translateY(-2px);
 }

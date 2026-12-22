@@ -5,9 +5,9 @@ export default function BlogLoading() {
   return (
     <>
       <PageHeader
-        title="My Blog"
+        title="Blog"
         subtitle="Insights and tutorials on modern web development, sharing my journey and learnings."
-        gradient
+        prefix="My"
       />
 
       <div className="mx-auto max-w-(--max-width) px-4 pb-20 sm:px-6 lg:px-8">

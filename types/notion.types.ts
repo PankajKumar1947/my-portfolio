@@ -35,3 +35,18 @@ export interface NotionNote {
   createdAt: string;
   updatedAt: string;
 }
+
+export const NOTES_BATCH_SIZE = 10;
+
+export interface NoteSummary extends Pick<
+  NotionNote,
+  "_id" | "title" | "slug" | "createdAt"
+> {
+  pageCount: number;
+  firstPageId?: string;
+}
+
+export interface NotesBatch {
+  notes: NoteSummary[];
+  nextCursor: string | null;
+}

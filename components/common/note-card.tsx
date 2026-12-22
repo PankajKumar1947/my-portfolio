@@ -1,77 +1,97 @@
 import Link from "next/link";
 import {
-  ArrowRight,
-  FileText,
-  Lock,
+  ArrowUpRight,
+  BookOpen,
+  Boxes,
+  BrainCircuit,
+  CodeXml,
+  Container,
+  GraduationCap,
+  Layers,
+  Smartphone,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { NotionNote } from "@/types/notion.types";
-import { cn } from "@/lib/utils";
+import type { NoteSummary } from "@/types/notion.types";
 
-interface NoteCardProps {
-  note: NotionNote;
-}
+const covers = [
+  { pattern: /docker/i, icon: Container, color: "from-sky-400 to-blue-600" },
+  {
+    pattern: /mobile|expo/i,
+    icon: Smartphone,
+    color: "from-violet-400 to-indigo-600",
+  },
+  { pattern: /next/i, icon: Layers, color: "from-stone-600 to-neutral-900" },
+  { pattern: /c\+\+/i, icon: Boxes, color: "from-teal-400 to-teal-700" },
+  {
+    pattern: /learning/i,
+    icon: GraduationCap,
+    color: "from-orange-400 to-orange-700",
+  },
+  {
+    pattern: /\bai\b/i,
+    icon: BrainCircuit,
+    color: "from-rose-400 to-rose-700",
+  },
+  { pattern: /script/i, icon: CodeXml, color: "from-amber-400 to-amber-600" },
+];
 
-export function NoteCard({ note }: NoteCardProps) {
-  const hasPages = note.pages.length > 0;
-  const createdAt = new Date(note.createdAt).toLocaleDateString("en-US", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-  });
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-  return (
-    <div className="group relative flex min-h-20 items-center overflow-hidden border border-border/40 bg-card transition-all duration-300  rounded-t-2xl rounded-b-2xl rounded-r-2xl">
-      <div
-        className={cn(
-          "absolute left-0 top-0 h-full w-1 transition-all duration-300 group-hover:w-1.5",
-          hasPages ? "bg-primary" : "bg-muted-foreground/30"
-        )}
-      />
-
-      <div className="flex w-full items-center justify-between gap-6 px-6 py-4">
-        <div className="flex flex-1 flex-col gap-1.5 min-w-0 sm:flex-row sm:items-center sm:gap-6">
-          <time className="shrink-0 font-mono text-xs uppercase tracking-wider text-muted-foreground/50">
-            {createdAt}
+export function NoteCard({ note }: { note: NoteSummary }) {
+  const { icon: Icon, color } = covers.find((cover) =>
+    cover.pattern.test(note.title),
+  ) ?? {
+    icon: BookOpen,
+    color: "from-orange-400 to-orange-600",
+  };
+  const content = (
+    <>
+      <span
+        aria-hidden="true"
+        className={`relative grid h-17 w-13 shrink-0 -rotate-3 place-items-center rounded-l-sm rounded-r-lg bg-linear-to-br pl-1 text-white shadow-md ring-1 ring-black/10 ring-inset motion-safe:transition-transform group-hover:rotate-0 sm:h-20 sm:w-16 ${color}`}
+      >
+        <span className="absolute inset-y-0 left-1 w-1 border-x border-l-black/15 border-r-white/25 bg-black/10" />
+        <Icon size={26} strokeWidth={1.7} />
+        <span className="absolute inset-x-1 bottom-0.5 h-1 rounded-r-full border-y border-black/15 bg-[#fff8ea]" />
+      </span>
+      <div className="min-w-0 grow">
+        <h2 className="text-lg leading-tight font-semibold tracking-[-.04em] text-balance group-hover:text-primary sm:text-[22px]">
+          {note.title}
+        </h2>
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground sm:text-sm">
+          <span>
+            {note.pageCount} {note.pageCount === 1 ? "page" : "pages"}
+          </span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={note.createdAt}>
+            {dateFormat.format(new Date(note.createdAt))}
           </time>
-
-          <div className="flex flex-col min-w-0">
-            <h3 className="line-clamp-1 text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-              {note.title}
-            </h3>
-            <p className="line-clamp-1 text-sm text-muted-foreground/70">
-              {note.description}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-5 shrink-0">
-          <div className="hidden items-center gap-1.5 font-mono text-sm md:flex">
-            <FileText className="h-3 w-3" />
-            {note.pages.length}
-          </div>
-
-          <Button
-            variant={hasPages ? "outline" : "ghost"}
-            size="icon"
-            asChild={hasPages}
-            className={cn(
-              "h-9 w-9 rounded-full transition-all duration-300",
-              hasPages
-                ? "border-border/60 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-                : "cursor-not-allowed opacity-40"
-            )}
-          >
-            {hasPages ? (
-              <Link href={`/notes/${note.slug}/${note.pages[0]._id}`}>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            ) : (
-              <Lock className="h-4 w-4" />
-            )}
-          </Button>
-        </div>
+        </p>
       </div>
-    </div>
+      {note.firstPageId && (
+        <ArrowUpRight
+          aria-hidden="true"
+          size={20}
+          className="shrink-0 text-muted-foreground group-hover:text-primary"
+        />
+      )}
+    </>
+  );
+  const layout =
+    "flex items-center gap-4 rounded-2xl border bg-card p-4 sm:gap-6 sm:p-6";
+  return note.firstPageId ? (
+    <Link
+      href={`/notes/${note.slug}/${note.firstPageId}`}
+      prefetch={false}
+      className={`group ${layout} transition-colors hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary`}
+    >
+      {content}
+    </Link>
+  ) : (
+    <div className={layout}>{content}</div>
   );
 }

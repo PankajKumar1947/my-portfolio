@@ -1,62 +1,70 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NoteCard } from "./note-card";
-import type { NotionNote } from "@/types/notion.types";
-import { Loader } from "./loader";
+import type { NotesBatch } from "@/types/notion.types";
 
-interface InfiniteNotesProps {
-  initialNotes: NotionNote[];
-}
-
-export function InfiniteNotes({ initialNotes }: InfiniteNotesProps) {
-  const [displayedNotes, setDisplayedNotes] = useState<NotionNote[]>([]);
-  const loaderRef = useRef<HTMLDivElement>(null);
-
-  const limit = 4;
-  const hasMore = displayedNotes.length < initialNotes.length;
+export function InfiniteNotes({ initialBatch }: { initialBatch: NotesBatch }) {
+  const [{ notes, nextCursor }, setBatch] = useState(initialBatch);
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setDisplayedNotes(initialNotes.slice(0, limit));
-  }, [initialNotes]);
-
-  useEffect(() => {
-    if (!hasMore) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setTimeout(() => {
-            setDisplayedNotes((prev) => [
-              ...prev,
-              ...initialNotes.slice(prev.length, prev.length + limit),
-            ]);
-          }, 400);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (loaderRef.current) {
-      observer.observe(loaderRef.current);
-    }
-
+    const button = trigger.current;
+    if (!button || status !== "idle" || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setStatus("loading");
+    });
+    observer.observe(button);
     return () => observer.disconnect();
-  }, [hasMore, initialNotes]);
+  }, [status, nextCursor]);
+
+  useEffect(() => {
+    if (status !== "loading" || !nextCursor) return;
+    const controller = new AbortController();
+    async function load(cursor: string) {
+      try {
+        const response = await fetch(
+          `/api/notes?after=${encodeURIComponent(cursor)}`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) throw new Error("Failed to fetch notes");
+        const batch: NotesBatch = await response.json();
+        setBatch((previous) => ({
+          ...batch,
+          notes: [...previous.notes, ...batch.notes],
+        }));
+        setStatus("idle");
+      } catch {
+        if (!controller.signal.aborted) setStatus("error");
+      }
+    }
+    load(nextCursor);
+    return () => controller.abort();
+  }, [status, nextCursor]);
 
   return (
-    <div className="flex flex-col gap-12 w-full">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {displayedNotes.map((note) => (
+    <>
+      <div className="grid gap-4 md:grid-cols-2" aria-live="polite">
+        {notes.map((note) => (
           <NoteCard key={note._id} note={note} />
         ))}
       </div>
-
-      {hasMore && (
-        <div ref={loaderRef} className="flex justify-center py-6">
-          <Loader />
-        </div>
+      {nextCursor && (
+        <button
+          ref={trigger}
+          type="button"
+          disabled={status === "loading"}
+          onClick={() => setStatus("loading")}
+          className="mx-auto mt-8 block cursor-pointer rounded-xl border bg-card px-5 py-3 text-sm font-medium hover:border-primary"
+        >
+          {status === "error"
+            ? "Couldn’t load notes. Try again"
+            : status === "loading"
+              ? "Loading notes…"
+              : "Load more notes"}
+        </button>
       )}
-    </div>
+    </>
   );
 }

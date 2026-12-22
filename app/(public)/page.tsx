@@ -1,290 +1,206 @@
-import { ArrowRight, Mail, MapPin, Briefcase, GraduationCap, Phone, Github } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { SectionHeading } from "@/components/common/section-heading";
-import { TechStackGrid } from "@/components/common/tech-stack-grid";
-import { profile, skillCategories, experiences, educations, siteConfig } from "@/config";
-import { ContactForm } from "./_components/contact-form";
-import { Metadata } from "next";
+import { HeroWaves } from "./_components/hero-waves";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Phone,
+  FileText,
+  ChevronDown,
+} from "lucide-react";
 
-export const metadata: Metadata = {
-  title: siteConfig.name,
+import {
+  profile,
+  projects,
+  skillCategories,
+  experiences,
+  educations,
+  siteConfig,
+} from "@/config";
+import { ContactForm } from "./_components/contact-form";
+import { ProfileCode } from "./_components/profile-code";
+import { ProjectGrid } from "./_components/project-grid";
+import { TechStackGrid } from "@/components/common/tech-stack-grid";
+import { DisplayHeading } from "@/components/common/display-heading";
+
+export const metadata = {
+  title: { absolute: siteConfig.name },
   description: siteConfig.description,
 };
 
-export default function HomePage() {
+const action =
+  "flex items-center justify-center gap-1.5 min-[551px]:gap-3 h-11.5 min-[551px]:h-13 px-3 min-[551px]:px-6 rounded-xl border font-[550] text-sm min-[551px]:text-base tracking-[-.02em] transition hover:-translate-y-0.5";
+const split = "grid gap-9 min-[801px]:grid-cols-[36%_1fr] min-[801px]:gap-[5%]";
+const rows = "divide-y leading-[1.65] text-muted-foreground";
+const rowTitle = "text-[21px] font-[550] tracking-[-.035em] text-foreground";
+const contactRow = "mt-4 flex items-center gap-3 text-[15px]";
 
+export default function HomePage() {
   return (
     <>
-      <section className="relative flex min-h-[85vh] items-center overflow-hidden pt-24 lg:pt-32">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute top-1/4 -left-32 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute right-0 bottom-1/4 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
+      <section className="isolate pt-[clamp(42px,7vh,98px)] text-center">
+        <p className="inline-flex items-center gap-2.5 text-sm font-medium">
+          <span className="size-2 rounded-full bg-[#28aa61] ring-4 ring-[#28aa61]/12" />
+          Available for work
+        </p>
+        <DisplayHeading
+          as="h1"
+          hero
+          prefix="Hi, I’m"
+          accent={`${profile.name}.`}
+        />
+        <p className="mx-auto w-[87%] max-w-[28em] text-[clamp(18px,1.5vw,23px)] leading-normal tracking-tight text-balance text-muted-foreground">
+          I’m a full-stack developer based in India. I build web apps and AI
+          tools that help developers work faster.
+        </p>
+        <div className="mt-7.5 flex items-center justify-center gap-[11px]">
+          <Link
+            href="/projects"
+            className={`${action} border-transparent bg-brand text-white shadow-[inset_0_1px_#ffffff40,inset_0_-2px_#bc390d44,0_3px_8px_#cc460f20] hover:bg-[#d94312]`}
+          >
+            View projects <ArrowRight size={18} />
+          </Link>
+          <a
+            href="#contact"
+            className={`${action} border-input bg-card hover:bg-accent`}
+          >
+            <Mail size={18} /> Get in touch
+          </a>
         </div>
+        <div className="relative pt-12 pb-[65px] min-[801px]:pt-15 min-[801px]:pb-[90px]">
+          <HeroWaves />
+          <ProfileCode />
+        </div>
+      </section>
 
-        <div className="relative mx-auto w-full max-w-(--max-width) px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div className="max-w-2xl order-2 lg:order-1">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-muted/50 px-4 py-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                </span>
-                <span className="text-xs font-medium text-muted-foreground">
-                  Available for opportunities
-                </span>
-              </div>
-
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
-                Hi, I&apos;m{" "}
-                <span className="gradient-text">{profile.name}</span>
-              </h1>
-
-              <p className="mt-2 text-xl font-medium text-muted-foreground sm:text-2xl">
-                {profile.tagline}
-              </p>
-
-              <p className="mt-4 max-w-lg text-muted-foreground ">
-                {profile.bio}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button size="lg" asChild>
-                  <a
-                    href="https://drive.google.com/file/d/1O0VJfUAey8TV20q2-a189AukFDUX4MBD/view"
-                    target="_blank"
-                    rel="noopener noreferrer"
+      <div className="mx-auto w-[88%] max-w-[1160px] *:border-t *:py-[clamp(48px,6vw,88px)]">
+        <section>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <DisplayHeading prefix="Selected" accent="projects" />
+            <Link
+              className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary"
+              href="/projects"
+            >
+              All projects <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="mt-9">
+            <ProjectGrid projects={projects.slice(0, 3)} />
+          </div>
+        </section>
+        <section aria-labelledby="experience">
+          <div className="flex flex-wrap items-center justify-between gap-5">
+            <DisplayHeading id="experience" prefix="My" accent="Experience" />
+            <a
+              className="inline-flex items-center gap-2 rounded-xl border border-input px-4 py-2.5 text-sm font-medium hover:bg-accent"
+              href="https://drive.google.com/file/d/1O0VJfUAey8TV20q2-a189AukFDUX4MBD/view"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FileText size={17} /> View résumé <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <ol className="mt-10 sm:mt-14">
+            {experiences.map((exp, index) => (
+              <li key={exp.id} className="relative pb-12 last:pb-0">
+                {index < experiences.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2.5 left-[11px] h-full w-0.5 bg-border min-[801px]:top-4 min-[801px]:left-[211px]"
                   >
-                    View Resume
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-                <Button variant="outline" size="lg" asChild>
-                  <a href={`mailto:${profile.email}`}>
-                    <Mail className="mr-2 h-4 w-4" />
-                    Get in Touch
-                  </a>
-                </Button>
-
-                <div className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-border/50 bg-muted/30 text-sm text-muted-foreground transition-colors hover:bg-muted/50">
-                  <MapPin className="h-4 w-4 text-primary" />
-                  {profile.location}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative mx-auto lg:ml-auto lg:mr-0 max-w-72 sm:max-w-96 lg:max-w-112.5 order-1 lg:order-2">
-              <div className="relative aspect-square">
-                <div className="absolute -inset-4 rounded-full bg-linear-to-tr from-primary/20 via-transparent to-primary/10 blur-2xl" />
-                <div className="absolute inset-0 rounded-full border border-primary/10 bg-muted/30" />
-
-                <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-border/50 bg-card shadow-2xl">
-                  <img
-                    src={profile.profileImage}
-                    alt={profile.name}
-                    className="h-full w-full object-cover grayscale-[0.2] transition-all hover:grayscale-0 duration-500"
-                  />
-
-                  <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent pointer-none" />
-                </div>
-
-                <div className="absolute -bottom-6 -right-6 h-32 w-32 rounded-full border border-primary/20 bg-background/50 backdrop-blur-md hidden lg:flex items-center justify-center p-6">
-                  <div className="text-center">
-                    <p className="text-2xl font-bold gradient-text">
-                      {profile.yearsOfExperience}
-                    </p>
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider leading-tight">Years Exp.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="pt-20">
-        <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Experience"
-            subtitle="My professional journey in software development"
-          />
-          <div className="relative space-y-6 sm:pl-6 sm:before:absolute sm:before:top-0 sm:before:bottom-0 sm:before:left-0 sm:before:w-px sm:before:bg-border">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="relative">
-                <div className="absolute -left-2 sm:-left-8 top-1.5 hidden h-5 w-5 items-center justify-center sm:flex">
-                  <div className="h-3 w-3 rounded-full border-2 border-primary bg-background" />
-                </div>
-                <Card className="border-border/50 bg-card overflow-hidden">
-                  <CardContent >
-                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <h3 className="font-semibold text-lg">{exp.role}</h3>
-                        <p className="flex items-start gap-2 text-sm text-primary font-medium mt-1">
-                          <Briefcase className="h-4 w-4 mt-0.5 shrink-0" />
-                          {exp.company}
-                        </p>
-                      </div>
-                      <span className="text-xs text-muted-foreground">
-                        {exp.duration}
-                      </span>
-                    </div>
-                    {Array.isArray(exp.description) ? (
-                      <ul className="mt-3 space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-4">
-                        {exp.description.map((point, index) => (
-                          <li key={index}>{point}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                        {exp.description}
-                      </p>
-                    )}
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary/90 border border-primary/5"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pt-20">
-        <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Tech Stack"
-            subtitle="Technologies I work with daily"
-          />
-          <TechStackGrid categories={skillCategories} />
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Education"
-            subtitle="Academic background"
-          />
-          <div className="space-y-4">
-            {educations.map((edu) => (
-              <Card key={edu.id} className="border-border/50 bg-card">
-                <CardContent>
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <h3 className="font-semibold">{edu.degree}</h3>
-                      <p className="flex items-center gap-1.5 text-sm text-primary">
-                        <GraduationCap className="h-3.5 w-3.5" />
-                        {edu.institution}
-                      </p>
-                    </div>
-                    <span className="text-xs text-muted-foreground">
-                      {edu.duration}
+                    <span className="block size-full bg-brand motion-safe:supports-[animation-timeline:view()]:animate-trace-line [animation-timeline:view(block_54%_45%)]!" />
+                  </span>
+                )}
+                <details className="group" open={index === 0}>
+                  <summary className="grid cursor-pointer list-none grid-cols-[1rem_1fr_auto] items-start gap-x-4 gap-y-2 pl-1 min-[801px]:grid-cols-[11rem_1rem_1fr_auto] min-[801px]:gap-x-7 min-[801px]:pl-0 [&::-webkit-details-marker]:hidden">
+                    <span className="col-[2/-1] font-mono text-xs/5 text-muted-foreground min-[801px]:col-auto min-[801px]:pt-1.5 min-[801px]:text-sm">
+                      {exp.duration}
                     </span>
-                  </div>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    {edu.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="py-20">
-        <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Get in Touch"
-            subtitle="Have a project in mind or just want to say hi? I'd love to hear from you."
-            className="mb-8"
-          />
-
-          <Card className="border-border/50 bg-card overflow-hidden">
-            <CardContent className="p-0">
-              <div className="grid lg:grid-cols-2 lg:items-stretch">
-                <div className="p-6 lg:p-10  lg:border-b-0 lg:border-r border-border/50 space-y-8 order-2 lg:order-1">
-
-                  <div className="">
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      I&apos;m currently available for freelance work and full-time opportunities.
-                      Feel free to reach out via the form or my contact details below.
+                    <span
+                      className={`relative z-1 mt-0.5 size-4 rounded-full border-3 border-background bg-current text-brand ring-1 ring-current outline-brand/10 max-[801px]:col-start-1 max-[801px]:row-span-2 max-[801px]:row-start-1 min-[801px]:mt-2 ${index === 0 ? "outline-6" : "group-open:outline-6 group-open:animate-none motion-safe:supports-[animation-timeline:view()]:animate-mark-role [animation-timeline:view(block_54%_45%)]!"}`}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong className="block text-xl font-semibold tracking-[-.04em] group-hover:text-primary sm:text-2xl">
+                        {exp.role}
+                      </strong>
+                      <span className="mt-1 block text-sm text-muted-foreground sm:text-base">
+                        {exp.company}
+                      </span>
+                    </span>
+                    <span className="grid size-9 place-items-center rounded-full border group-open:bg-muted group-hover:border-primary group-hover:text-primary">
+                      <ChevronDown
+                        className="motion-safe:transition-transform group-open:rotate-180"
+                        size={18}
+                      />
+                    </span>
+                  </summary>
+                  <div className="mt-5.5 ml-9 min-[801px]:mr-12 min-[801px]:ml-62">
+                    <ul className="list-disc space-y-3 pl-4 text-sm leading-6 text-muted-foreground marker:text-primary sm:text-base">
+                      {[exp.description].flat().map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-5 font-mono text-xs leading-6 text-primary">
+                      {exp.technologies.join(" · ")}
                     </p>
                   </div>
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-4 group">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                        <Mail className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-muted-foreground">Email</p>
-                        <a
-                          href={`mailto:${profile.email}`}
-                          className="font-semibold text-sm hover:text-primary transition-colors"
-                        >
-                          {profile.email}
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 group">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                        <Phone className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-muted-foreground">Phone</p>
-                        <a
-                          href={`tel:${profile.phone}`}
-                          className="font-semibold text-sm hover:text-primary transition-colors"
-                        >
-                          {profile.phone}
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 group">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                        <Github className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-muted-foreground">Address</p>
-                        <a
-                          href={profile.socials.github}
-                          target="_blank"
-                          className="font-semibold text-sm hover:text-primary transition-colors"
-                        >
-                          View Profile
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-4 group">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                        <MapPin className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">Address</p>
-                        <p className="font-semibold text-base">{profile.address}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-4 lg:p-8 order-1 lg:order-2">
-                  <ContactForm />
-                </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section aria-labelledby="tech-stack">
+          <DisplayHeading id="tech-stack" prefix="Tech" accent="stack" />
+          <TechStackGrid categories={skillCategories} />
+        </section>
+        <section className={split}>
+          <DisplayHeading prefix="My" accent="Education" />
+          <div className={rows}>
+            {educations.map((edu) => (
+              <div key={edu.id} className="py-6.5 first:pt-0 last:pb-0">
+                <small className="mb-2.5 block font-mono text-[13px] leading-[normal]">
+                  {edu.duration}
+                </small>
+                <h3 className={rowTitle}>{edu.degree}</h3>
+                <p>{edu.institution}</p>
+                <p className="mt-2 text-sm">{edu.description}</p>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+        <section
+          id="contact"
+          className={`${split} scroll-mt-20 md:scroll-mt-[90px]`}
+        >
+          <div>
+            <DisplayHeading prefix="Get in" accent="touch" />
+            <p className="my-6 max-w-xs text-muted-foreground">
+              I’m available for freelance projects and full-time roles.
+            </p>
+            <a
+              className={`${contactRow} hover:underline`}
+              href={`mailto:${profile.email}`}
+            >
+              <Mail className="w-[17px] text-primary" />
+              {profile.email}
+            </a>
+            <a
+              className={`${contactRow} hover:underline`}
+              href={`tel:${profile.phone}`}
+            >
+              <Phone className="w-[17px] text-primary" />
+              {profile.phone}
+            </a>
+            <div className={contactRow}>
+              <MapPin className="w-[17px] text-primary" />
+              {profile.address}
+            </div>
+          </div>
+          <ContactForm />
+        </section>
+      </div>
     </>
   );
 }

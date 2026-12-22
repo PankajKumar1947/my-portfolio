@@ -1,85 +1,66 @@
-import { ExternalLink, Github } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { IProject } from "@/types/project.types";
+import { ArrowUpRight, Github } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { IProject } from "@/types/project.types";
 
-interface ProjectCardProps {
+export function ProjectCard({
+  project,
+  layout,
+  children,
+}: {
   project: IProject;
-}
-
-export function ProjectCard({ project }: ProjectCardProps) {
+  layout: "tall" | "pair" | "wide";
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex h-full w-full">
-      <Card className="relative h-full w-full overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-500 hover:border-primary/30 hover:shadow-card-hover active:scale-[0.98]">
-        <div className="relative -mt-6 h-48 overflow-hidden bg-linear-to-br from-primary/20 to-primary/5 transition-transform duration-500 group-hover:scale-105">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-4xl font-bold text-primary/20 transition-all duration-500 group-hover:text-primary/30 group-hover:scale-110">
-              {project.title.charAt(0)}
-            </span>
-          </div>
-          {project.featured && (
-            <Badge className="absolute top-3 right-3 bg-primary/90 text-primary-foreground font-mono text-[10px] uppercase tracking-widest">
-              Featured
-            </Badge>
-          )}
-        </div>
-
-        <CardHeader>
-          <h3 className="line-clamp-1 text-lg font-bold tracking-tight transition-colors group-hover:text-primary">
-            {project.title}
-          </h3>
-        </CardHeader>
-
-        <CardContent className="flex-1 -mt-6">
-          <p className="mb-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground/80 group-hover:text-muted-foreground">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {(project.tags || "")
-              .split(",")
-              .map((t) => t.trim())
-              .filter(Boolean)
-              .map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="secondary"
-                  className="font-mono text-[10px] uppercase tracking-wider font-normal"
-                >
-                  {tag}
-                </Badge>
-              ))}
-          </div>
-        </CardContent>
-
-        <CardFooter className="gap-2 pt-0 pb-2">
-          <Button variant="outline" size="sm" asChild className="flex-1 rounded-xl">
+    <article
+      className={cn(
+        "grid min-w-0 grid-rows-[210px_auto] rounded-3xl border bg-card p-2.5 wrap-anywhere",
+        "min-[680px]:grid-cols-[38%_1fr] min-[680px]:grid-rows-[auto]",
+        layout === "tall" &&
+          "min-[1050px]:row-span-2 min-[1050px]:grid-cols-1 min-[1050px]:grid-rows-[minmax(240px,1fr)_auto]",
+        layout === "pair" &&
+          "min-[1050px]:grid-cols-1 min-[1050px]:grid-rows-[240px_auto]",
+      )}
+    >
+      {children}
+      <div
+        className={cn(
+          "flex min-w-0 flex-col items-start p-3.5 pt-5 min-[680px]:p-4.5 min-[680px]:pl-7",
+          layout === "tall" && "min-[1050px]:p-5 min-[1050px]:pt-7",
+        )}
+      >
+        <h3 className="text-3xl font-semibold tracking-[-.05em]">
+          {project.title}
+        </h3>
+        <p className="mt-3 grow leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
+        <p className="mt-5 font-mono text-xs leading-6 text-muted-foreground">
+          {project.tags.join(" · ")}
+        </p>
+        <div className="mt-6 flex w-full gap-6 border-t pt-5 text-sm font-medium">
+          {project.liveUrl && (
             <a
+              className="flex items-center gap-2 text-primary hover:underline"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live demo <ArrowUpRight size={16} />
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              className="flex items-center gap-2 hover:text-primary"
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github className="mr-1.5 h-3.5 w-3.5" />
-              Code
+              <Github size={16} /> Source code
             </a>
-          </Button>
-          <Button size="sm" asChild className="flex-1 rounded-xl shadow-md transition-all hover:shadow-primary/20">
-            <a
-              href={project.liveUrl || project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
-              Live
-            </a>
-          </Button>
-        </CardFooter>
-      </Card>
-    </div>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

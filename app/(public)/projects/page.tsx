@@ -4,7 +4,7 @@ import { ProjectListWithFilter } from "./_components/project-list-with-filter";
 import { projects, siteConfig } from "@/config";
 
 export const metadata: Metadata = {
-  title: siteConfig.projects.title,
+  title: `My ${siteConfig.projects.title}`,
   description: siteConfig.projects.description,
 };
 
@@ -14,7 +14,7 @@ export default function ProjectsPage() {
       <PageHeader
         title={siteConfig.projects.title}
         subtitle={siteConfig.projects.description}
-        gradient
+        prefix="My"
       />
 
       <div className="mx-auto max-w-(--max-width) px-4 pb-20 sm:px-6 lg:px-8">

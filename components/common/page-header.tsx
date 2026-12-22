@@ -1,33 +1,27 @@
+import { DisplayHeading } from "./display-heading";
 import { cn } from "@/lib/utils";
 
 interface PageHeaderProps {
   title: string;
+  prefix?: string;
   subtitle?: string;
-  gradient?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
 
 export function PageHeader({
   title,
+  prefix,
   subtitle,
-  gradient = false,
   className,
   children,
 }: PageHeaderProps) {
   return (
-    <div className={cn("mb-10 pt-24", className)}>
+    <div className={cn("mb-12 pt-12 text-center", className)}>
       <div className="mx-auto max-w-(--max-width) px-4 sm:px-6 lg:px-8">
-        <h1
-          className={cn(
-            "text-xl font-bold tracking-tight sm:text-2xl",
-            gradient && "gradient-text"
-          )}
-        >
-          {title}
-        </h1>
+        <DisplayHeading as="h1" prefix={prefix} accent={`${title}.`} />
         {subtitle && (
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
             {subtitle}
           </p>
         )}

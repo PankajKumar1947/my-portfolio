@@ -10,7 +10,13 @@ import {
   slugify,
   mapPageToPost,
 } from "@/lib/notion-utils";
-import type { BlogPost, NotionNote, NotionNotePage } from "@/types/notion.types";
+import { collectPaginatedAPI, isFullBlock } from "@notionhq/client";
+import {
+  NOTES_BATCH_SIZE,
+  type BlogPost,
+  type NotionNote,
+  type NotesBatch,
+} from "@/types/notion.types";
 
 export const getNotionPosts = async (): Promise<BlogPost[]> => {
   if (!notionToken || !blogParentId) {
@@ -99,102 +105,83 @@ export const getNotionPost = async (slug: string): Promise<BlogPost | null> => {
   }
 };
 
-export const getNotionNotes = async (): Promise<NotionNote[]> => {
-  if (!notionToken || !notesParentId) {
-    console.warn("NOTION_TOKEN or NOTION_NOTES_PARENT_ID is not set.");
-    return [];
-  }
-
-  return cacheGetOrFetch("all-notion-notes", async () => {
-    try {
-      const blockResponse = await getCachedBlocksChildrenList(notesParentId);
-      const childPageBlocks = blockResponse.results.filter(
-        (block: any) => block.type === "child_page"
-      );
-
-      const notes: NotionNote[] = await Promise.all(
-        childPageBlocks.map(async (block: any) => {
-          const title = block.child_page?.title || "Untitled Note";
-          const createdAt = block.created_time || new Date().toISOString();
-          const updatedAt = block.last_edited_time || createdAt;
-
-          let pagesList: NotionNotePage[] = [];
-          if (block.has_children) {
-            try {
-              const pagesBlockResponse = await getCachedBlocksChildrenList(block.id);
-              const subPageBlocks = pagesBlockResponse.results.filter(
-                (subBlock: any) => subBlock.type === "child_page"
-              );
-              pagesList = subPageBlocks.map((subBlock: any, index: number) => ({
-                _id: subBlock.id,
-                noteId: block.id,
-                title: subBlock.child_page?.title || `Page ${index + 1}`,
-                order: index + 1,
-              }));
-            } catch (err) {
-              console.error(`Error fetching child pages for block ${block.id}:`, err);
-            }
-          }
-
-          return {
-            _id: block.id,
-            title,
-            slug: slugify(title),
-            description: "Study notes and references.",
-            pages: pagesList,
-            status: "published" as const,
-            createdAt,
-            updatedAt,
-          };
-        })
-      );
-
-      return notes.sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
-    } catch (error) {
-      console.error("Error fetching Notion notes:", error);
-      return [];
-    }
-  });
-};
-
-export const getNotionNoteBySlug = async (
-  slug: string
-): Promise<NotionNote | null> => {
-  if (!notionToken || !notesParentId) return null;
-
-  try {
-    const notes = await getNotionNotes();
-    const found = notes.find((n) => n.slug === slug);
-    if (!found) return null;
-
-    return cacheGetOrFetch(`note-slug-details-${found._id}`, async () => {
-      const pagesBlockResponse = await getCachedBlocksChildrenList(found._id);
-      const subPageBlocks = pagesBlockResponse.results.filter(
-        (subBlock: any) => subBlock.type === "child_page"
-      );
-
-      const pagesList: NotionNotePage[] = subPageBlocks.map(
-        (subBlock: any, index: number) => ({
-          _id: subBlock.id,
-          noteId: found._id,
-          title: subBlock.child_page?.title || `Page ${index + 1}`,
-          order: index + 1,
-        })
-      );
-
-      return { ...found, pages: pagesList };
+async function childPages(blockId: string) {
+  return cacheGetOrFetch(`note-children-${blockId}`, async () => {
+    const blocks = await collectPaginatedAPI(notion.blocks.children.list, {
+      block_id: blockId,
+      page_size: 100,
     });
-  } catch (err) {
-    console.error(`Error fetching note pages details for slug ${slug}:`, err);
-    return null;
-  }
-};
+    return blocks.flatMap((block) =>
+      isFullBlock(block) && block.type === "child_page" ? [block] : [],
+    );
+  });
+}
+
+// Notion lists blocks in document order. Sort the index before paging so newer
+// notebooks always appear first, even when the parent spans multiple requests.
+export async function getNotionNotes() {
+  if (!notionToken || !notesParentId) return [];
+  const blocks = await childPages(notesParentId);
+  return blocks
+    .map((block) => ({
+      _id: block.id,
+      title: block.child_page.title || "Untitled Note",
+      slug: slugify(block.child_page.title || "Untitled Note"),
+      createdAt: block.created_time,
+      updatedAt: block.last_edited_time,
+      hasChildren: block.has_children,
+    }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function getNotesBatch(after?: string): Promise<NotesBatch> {
+  const index = await getNotionNotes();
+  const start = after ? index.findIndex((note) => note._id === after) + 1 : 0;
+  if (after && !start) throw new Error("Notebook cursor expired");
+  const batch = index.slice(start, start + NOTES_BATCH_SIZE);
+  const notes = await Promise.all(
+    batch.map(async ({ _id, title, slug, createdAt, hasChildren }) => {
+      const pages = hasChildren ? await childPages(_id) : [];
+      return {
+        _id,
+        title,
+        slug,
+        createdAt,
+        pageCount: pages.length,
+        firstPageId: pages[0]?.id,
+      };
+    }),
+  );
+  return {
+    notes,
+    nextCursor:
+      start + batch.length < index.length ? batch[batch.length - 1]._id : null,
+  };
+}
+
+export async function getNotionNoteBySlug(
+  slug: string,
+): Promise<NotionNote | null> {
+  const index = await getNotionNotes();
+  const found = index.find((note) => note.slug === slug);
+  if (!found) return null;
+
+  const blocks = found.hasChildren ? await childPages(found._id) : [];
+  return {
+    ...found,
+    description: "Study notes and references.",
+    status: "published",
+    pages: blocks.map((block, i) => ({
+      _id: block.id,
+      noteId: found._id,
+      title: block.child_page.title || `Page ${i + 1}`,
+      order: i + 1,
+    })),
+  };
+}
 
 export const getNotionNotePageContent = async (
-  pageId: string
+  pageId: string,
 ): Promise<string> => {
   if (!notionToken) return "";
 
