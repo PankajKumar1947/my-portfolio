@@ -6,5 +6,7 @@ export interface IProject {
   appTypes: string[];
   githubUrl?: string;
   liveUrl?: string;
+  websiteUrl?: string;
+  downloadUrl?: string;
   featured: boolean;
 }

@@ -1,43 +1,32 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/common/page-header";
+import { BlogCard } from "@/components/common/blog-card";
 import { InfiniteBlogs } from "@/components/common/infinite-blogs";
 import { getNotionPosts } from "@/services/notion.service";
-import { siteConfig } from "@/config";
+import { blogBatchSize, blogContent } from "@/lib/content/blog";
+import { BlogLayout } from "./_components/blog-layout";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: `My Blog | ${siteConfig.name}`,
-  description: "Read my latest articles and thoughts on web development.",
+  title: `${blogContent.prefix} ${blogContent.title}`,
+  description: blogContent.description,
 };
 
 export default async function BlogPage() {
   const posts = await getNotionPosts();
-
   return (
-    <>
-      <PageHeader
-        title="Blog"
-        subtitle="Insights and tutorials on modern web development, sharing my journey and learnings."
-        prefix="My"
-      />
-
-      <div className="mx-auto max-w-(--max-width) px-4 pb-20 sm:px-6 lg:px-8">
-        {posts.length > 0 ? (
-          <InfiniteBlogs initialPosts={posts} />
-        ) : (
-          <div className="flex h-64 flex-col items-center justify-center gap-4 text-center">
-            <p className="text-muted-foreground">No blog posts found from Notion.</p>
-            <p className="text-sm text-muted-foreground/60">
-              Check if the Notion integration token and Page/Database ID are correctly configured.
-            </p>
-          </div>
-        )}
-      </div>
-    </>
+    <BlogLayout>
+      {posts.length > 0 ? (
+        <InfiniteBlogs batchSize={blogBatchSize} moreLabel={blogContent.more}>
+          {posts.map((post) => (
+            <BlogCard key={post.id} post={post} />
+          ))}
+        </InfiniteBlogs>
+      ) : (
+        <p className="col-span-full py-16 text-center text-muted-foreground">
+          {blogContent.empty}
+        </p>
+      )}
+    </BlogLayout>
   );
 }
-
-
-
-

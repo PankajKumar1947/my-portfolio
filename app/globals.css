@@ -61,6 +61,26 @@
 }
 
 @theme {
+  --color-cover-foreground: #fffdf9;
+  --color-cover-ink: #252525;
+  --color-cover-amber: #de571b;
+  --color-cover-violet: #7454b4;
+  --color-cover-green: #327556;
+  --color-cover-teal: #177582;
+  --color-cover-blue: #2869b0;
+
+  --color-city-sky: #97d4cd;
+  --color-city-sun: #ffcf82;
+  --color-city-ink: #204851;
+  --color-city-paper: #fff7e9;
+  --color-diagram-paper: #f6f1ff;
+  --color-diagram-dot: #d8ccec;
+  --color-diagram-node: #c7abff;
+  --color-diagram-ink: #342a48;
+  --color-music-light: #ffc1a9;
+  --color-music-deep: #dd547a;
+  --color-record: #251b2d;
+
   --animate-trace-line: trace-line linear both;
   --animate-mark-role: mark-role linear both;
 

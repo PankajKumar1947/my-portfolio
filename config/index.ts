@@ -21,9 +21,11 @@ export const projects: IProject[] = projectsData.map((project) => ({
   _id: project.id,
   title: project.title,
   description: project.description,
-  tags: project.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
+  tags: project.tags?.split(",").map((tag) => tag.trim()).filter(Boolean) ?? [],
   appTypes: project.appTypes ?? [],
   githubUrl: project.githubUrl || undefined,
   liveUrl: project.liveUrl || undefined,
+  websiteUrl: project.websiteUrl || undefined,
+  downloadUrl: project.downloadUrl || undefined,
   featured: project.featured ?? false,
 }));

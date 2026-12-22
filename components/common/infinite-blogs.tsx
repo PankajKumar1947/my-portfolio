@@ -1,62 +1,45 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { BlogCard } from "./blog-card";
-import type { BlogPost } from "@/types/notion.types";
-import { Loader } from "./loader";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 
 interface InfiniteBlogsProps {
-  initialPosts: BlogPost[];
+  children: ReactNode[];
+  batchSize: number;
+  moreLabel: string;
 }
 
-export function InfiniteBlogs({ initialPosts }: InfiniteBlogsProps) {
-  const [displayedPosts, setDisplayedPosts] = useState<BlogPost[]>([]);
-  const loaderRef = useRef<HTMLDivElement>(null);
-  
-  const limit = 4;
-  const hasMore = displayedPosts.length < initialPosts.length;
+export function InfiniteBlogs({
+  children,
+  batchSize,
+  moreLabel,
+}: InfiniteBlogsProps) {
+  const [count, setCount] = useState(batchSize);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setDisplayedPosts(initialPosts.slice(0, limit));
-  }, [initialPosts]);
-
-  useEffect(() => {
-    if (!hasMore) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setTimeout(() => {
-            setDisplayedPosts((prev) => [
-              ...prev,
-              ...initialPosts.slice(prev.length, prev.length + limit),
-            ]);
-          }, 400);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (loaderRef.current) {
-      observer.observe(loaderRef.current);
-    }
-
+    const button = trigger.current;
+    if (!button || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setCount(count + batchSize);
+    });
+    observer.observe(button);
     return () => observer.disconnect();
-  }, [hasMore, initialPosts]);
+  }, [count, batchSize, children.length]);
 
   return (
-    <div className="flex flex-col gap-12 w-full">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {displayedPosts.map((post, i) => (
-          <BlogCard key={post.id} post={post} index={i % limit} />
-        ))}
-      </div>
-
-      {hasMore && (
-        <div ref={loaderRef} className="flex justify-center py-6">
-          <Loader />
-        </div>
+    <>
+      {children.slice(0, count)}
+      {count < children.length && (
+        <Button
+          ref={trigger}
+          variant="outline"
+          className="col-span-full justify-self-center"
+          onClick={() => setCount(count + batchSize)}
+        >
+          {moreLabel}
+        </Button>
       )}
-    </div>
+    </>
   );
 }

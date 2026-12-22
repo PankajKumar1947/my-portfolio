@@ -15,7 +15,11 @@ export function ProjectGrid({ projects }: { projects: IProject[] }) {
         <div
           className={cn(
             "grid gap-5",
-            group.length === 3 && "min-[1050px]:grid-cols-[36%_minmax(0,1fr)]",
+            group.length === 3 && [
+              "min-[1050px]:grid-cols-[36%_minmax(0,1fr)]",
+              "min-[1050px]:even:grid-cols-[minmax(0,1fr)_36%]",
+              "min-[1050px]:even:[&>:first-child]:col-start-2 min-[1050px]:even:[&>:first-child]:row-start-1",
+            ],
             group.length === 2 && "min-[1050px]:grid-cols-2",
           )}
           key={group[0]._id}

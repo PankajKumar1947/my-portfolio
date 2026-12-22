@@ -1,4 +1,4 @@
-import { Mic, MousePointer2, MapPin } from "lucide-react";
+import { Music2, Mic, MousePointer2, MapPin } from "lucide-react";
 
 function Voice() {
   return (
@@ -100,20 +100,171 @@ function Collaboration() {
   );
 }
 
-export function ProjectArt({ id, title }: { id: string; title: string }) {
+function Community() {
   return (
-    <div
-      aria-hidden="true"
-      className="relative overflow-hidden rounded-2xl"
+    <svg
+      viewBox="0 0 360 320"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute size-full bg-linear-to-b from-city-sky to-city-sun"
     >
-      {id === "speaktra" ? (
-        <Voice />
-      ) : id === "turismo" ? (
-        <Journey />
-      ) : id === "textlo" ? (
-        <Collaboration />
+      <circle cx="211" cy="104" r="55" className="fill-city-sun" />
+      <path
+        d="M0 185H33V131H87V191H221V152H275V100H323V181H360V320H0Z"
+        className="fill-city-ink/20"
+      />
+      {[
+        { x: 28, y: 156 },
+        { x: 115, y: 63 },
+        { x: 202, y: 128 },
+        { x: 289, y: 186 },
+      ].map(({ x, y }) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <path d="M0 268V15L58 0V268Z" className="fill-city-paper" />
+          <path d="M58 0L86 15V268H58Z" className="fill-city-ink/80" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <g key={i} transform={`translate(0 ${i * 25})`}>
+              <path
+                d="M9 25H19V39H9ZM26 25H36V39H26ZM43 25H53V39H43Z"
+                className="fill-city-ink/80"
+              />
+              <path d="M5 39H56V43H5Z" className="fill-city-sky" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <path
+        d="M0 252Q90 211 182 251T360 239V320H0Z"
+        className="fill-city-ink"
+      />
+      <path d="M147 320V281a33 33 0 0 1 66 0v39" className="fill-city-sun" />
+      <path
+        d="M0 282Q104 251 148 294L100 320H0ZM212 293Q280 253 360 273V320H258Z"
+        className="fill-city-sky/40"
+      />
+    </svg>
+  );
+}
+
+function Diagram() {
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-diagram-paper bg-[radial-gradient(var(--color-diagram-dot)_1px,transparent_1px)] bg-size-[16px_16px]">
+      <svg
+        viewBox="0 0 240 210"
+        className="w-full max-w-72 -rotate-6 fill-none stroke-diagram-ink"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M120 85V105H55V138M120 105H185V138M49 131L55 139L61 131M179 131L185 139L191 131" />
+        <path d="M120 20L161 52L120 85L79 52Z" className="fill-diagram-node" />
+        <rect
+          x="19"
+          y="146"
+          width="72"
+          height="42"
+          rx="9"
+          className="fill-city-sky"
+        />
+        <ellipse cx="185" cy="167" rx="37" ry="22" className="fill-city-sun" />
+        <MousePointer2
+          x={141}
+          y={65}
+          width={34}
+          height={34}
+          className="fill-brand stroke-diagram-paper"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function RecordPlayer() {
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-music-light to-music-deep">
+      <div className="relative grid size-44 place-items-center rounded-full bg-record shadow-xl">
+        {Array.from({ length: 14 }, (_, i) => (
+          <span
+            key={i}
+            style={{ inset: 5 + i * 3 }}
+            className="absolute rounded-full border border-city-paper/15"
+          />
+        ))}
+        <div className="z-1 grid size-19 place-items-center rounded-full bg-music-light text-record">
+          <Music2 size={32} strokeWidth={2.5} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function School() {
+  return (
+    <div className="absolute inset-0 grid place-items-end justify-items-center bg-linear-to-b from-city-sky to-city-paper">
+      <svg
+        viewBox="0 0 360 200"
+        className="size-full"
+        preserveAspectRatio="xMidYMax meet"
+      >
+        <circle cx="256" cy="76" r="47" className="fill-city-sun" />
+        <path
+          d="M0 200V160Q44 112 104 152T237 153T360 147V200Z"
+          className="fill-city-ink/40"
+        />
+        <path d="M180 54V12" className="stroke-city-ink" strokeWidth="3" />
+        <path d="M181 12L215 22L181 33Z" className="fill-brand" />
+        <path d="M49 109H311V200H49Z" className="fill-city-paper" />
+        <path d="M37 110L55 88H305L323 110Z" className="fill-city-ink" />
+        {[63, 95, 245, 277].map((x) => (
+          <g key={x} transform={`translate(${x} 0)`} className="fill-city-ink">
+            <path d="M0 124H20V149H0ZM0 161H20V186H0Z" />
+          </g>
+        ))}
+        <path d="M128 200V88L180 48L232 88V200Z" className="fill-city-sun" />
+        <path
+          d="M116 95L180 46L244 95"
+          className="fill-none stroke-brand"
+          strokeWidth="10"
+        />
+        <circle
+          cx="180"
+          cy="102"
+          r="19"
+          className="fill-city-paper stroke-city-ink"
+          strokeWidth="3"
+        />
+        <path
+          d="M180 90V102L189 107"
+          className="fill-none stroke-city-ink"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M155 200V159a25 25 0 0 1 50 0V200Z"
+          className="fill-city-ink"
+        />
+      </svg>
+    </div>
+  );
+}
+
+const illustrations: Record<string, React.ComponentType> = {
+  speaktra: Voice,
+  turismo: Journey,
+  textlo: Collaboration,
+  portl: Community,
+  excaliview: Diagram,
+  "biku-music": RecordPlayer,
+  "school-erp": School,
+};
+
+export function ProjectArt({ id, title }: { id: string; title: string }) {
+  const Illustration = illustrations[id];
+  return (
+    <div aria-hidden="true" className="relative overflow-hidden rounded-2xl">
+      {Illustration ? (
+        <Illustration />
       ) : (
-        <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-orange-100 to-orange-300 font-serif text-8xl text-orange-900">
+        <div className="absolute inset-0 grid place-items-center bg-secondary font-serif text-8xl text-secondary-foreground">
           {title.slice(0, 2)}
         </div>
       )}

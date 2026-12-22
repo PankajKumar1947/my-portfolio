@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { projectLabels } from "@/lib/content/projects";
+import { ArrowUpRight, Download, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { IProject } from "@/types/project.types";
 
@@ -35,32 +36,48 @@ export function ProjectCard({
         <p className="mt-3 grow leading-relaxed text-muted-foreground">
           {project.description}
         </p>
-        <p className="mt-5 font-mono text-xs leading-6 text-muted-foreground">
-          {project.tags.join(" · ")}
-        </p>
-        <div className="mt-6 flex w-full gap-6 border-t pt-5 text-sm font-medium">
-          {project.liveUrl && (
-            <a
-              className="flex items-center gap-2 text-primary hover:underline"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live demo <ArrowUpRight size={16} />
-            </a>
-          )}
-          {project.githubUrl && (
-            <a
-              className="flex items-center gap-2 hover:text-primary"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Github size={16} /> Source code
-            </a>
-          )}
-        </div>
+        {project.tags.length > 0 && (
+          <p className="mt-5 font-mono text-sm text-muted-foreground">
+            {project.tags.join(" · ")}
+          </p>
+        )}
+        <ProjectLinks project={project} />
       </div>
     </article>
+  );
+}
+
+function ProjectLinks({ project }: { project: IProject }) {
+  const links = [
+    { url: project.liveUrl, label: projectLabels.live, icon: ArrowUpRight },
+    {
+      url: project.websiteUrl,
+      label: projectLabels.website,
+      icon: ArrowUpRight,
+    },
+    { url: project.downloadUrl, label: projectLabels.download, icon: Download },
+    { url: project.githubUrl, label: projectLabels.source, icon: Github },
+  ].filter((link) => link.url);
+
+  if (!links.length) return null;
+  return (
+    <div className="mt-6 flex w-full flex-wrap gap-x-6 gap-y-3 border-t pt-5 text-sm font-medium">
+      {links.map(({ url, label, icon: Icon }) => (
+        <a
+          key={label}
+          className={cn(
+            "flex items-center gap-2 hover:underline",
+            Icon === Github
+              ? "flex-row-reverse hover:text-primary"
+              : "text-primary",
+          )}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {label} <Icon size={16} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
   );
 }

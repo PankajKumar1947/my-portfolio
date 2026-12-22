@@ -28,5 +28,42 @@
     "githubUrl": "https://github.com/PankajKumar1947/Text-Lo",
     "liveUrl": "https://textlo.onrender.com",
     "featured": false
+  },
+  {
+    "id": "portl",
+    "title": "Portl",
+    "appTypes": ["Mobile", "Backend"],
+    "description": "A mobile app for residential communities to manage visitors at the gate, keep residents informed, and coordinate day-to-day operations.",
+    "tags": "React Native, Expo, TypeScript, NestJS, Turborepo, TanStack Query, Zod",
+    "githubUrl": "https://github.com/PankajKumar1947/Portl-Society-Management-App",
+    "websiteUrl": "https://portl-society.vercel.app/",
+    "featured": false
+  },
+  {
+    "id": "excaliview",
+    "title": "Excaliview",
+    "appTypes": ["Web"],
+    "description": "Paste a public GitHub link to explore an Excalidraw diagram in your browser. Pan, zoom, and share a read-only view with a short link.",
+    "tags": "Next.js, React, TypeScript, Excalidraw, MongoDB, Tailwind CSS",
+    "githubUrl": "https://github.com/PankajKumar1947/excaliview",
+    "liveUrl": "https://excaliview.vercel.app/",
+    "featured": false
+  },
+  {
+    "id": "biku-music",
+    "title": "Biku Music",
+    "appTypes": ["Mobile"],
+    "description": "Stream songs and radio stations from around the world, discover music based on your listening history, and save tracks for offline playback.",
+    "tags": "React Native, Expo, TypeScript, Expo Audio, Firebase, Google Analytics",
+    "downloadUrl": "",
+    "featured": false
+  },
+  {
+    "id": "school-erp",
+    "title": "School ERP",
+    "appTypes": ["Mobile", "Web"],
+    "tags": "Next.js, Zod, Expo, React Native, ICICI, TypeScript, MongoDB",
+    "description": "I built School ERP for a client. It now serves 300+ students and 15+ teachers. The mobile app and dedicated panels for administrators, teachers, and students support student records, fee management, attendance, assignments, and exam results.",
+    "featured": false
   }
 ]

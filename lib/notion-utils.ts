@@ -1,3 +1,4 @@
+import { articlePreviews } from "@/lib/content/blog";
 import { Client } from "@notionhq/client";
 import { NotionToMarkdown } from "notion-to-md";
 import type { BlogPost } from "@/types/notion.types";
@@ -92,7 +93,7 @@ export function mapPageToPost(page: any): BlogPost {
   }
 
   let slug = slugify(title);
-  let brief = "Click to read more about this post.";
+  let brief = "";
   let publishedAt = page.created_time || new Date().toISOString();
 
   if (page.properties) {
@@ -130,11 +131,11 @@ export function mapPageToPost(page: any): BlogPost {
   return {
     id: page.id,
     title,
-    brief,
+    brief: brief.trim() || articlePreviews[slug]?.summary || "",
     slug,
     coverImage: coverUrl ? { url: coverUrl } : null,
     publishedAt,
-    readTimeInMinutes: 3,
+    readTimeInMinutes: articlePreviews[slug]?.minutes ?? 0,
     views: 0,
     reactionCount: 0,
     responseCount: 0,
