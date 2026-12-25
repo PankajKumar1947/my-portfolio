@@ -64,7 +64,7 @@ function Journey() {
         y={125}
         width={48}
         height={48}
-        fill="#ed501a"
+        fill="var(--brand-accent)"
         color="white"
         strokeWidth={1.5}
       />

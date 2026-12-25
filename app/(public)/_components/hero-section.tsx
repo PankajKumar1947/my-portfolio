@@ -6,15 +6,15 @@ import { ProfileCode } from "./profile-code";
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate flex min-h-[calc(100svh-var(--nav-height)-1rem)] items-center overflow-hidden">
       {/* Subtle CSS-only dot matrix (no SVG) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:24px_24px] opacity-65 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black_30%,transparent_100%)]"
       />
 
-      <div className="mx-auto w-[88%] max-w-[1160px] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+      <div className="mx-auto w-[88%] max-w-[1200px] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:py-24">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           {/* Left column: editorial intro & actions */}
           <div className="flex flex-col items-start text-left">
             <div className="inline-flex items-center gap-2.5 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-2xs">
@@ -39,6 +39,12 @@ export function HeroSection() {
               </span>{" "}
               building high-performance web apps and AI-agentic workflows that
               help developers ship faster.
+            </p>
+
+            <p className="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-muted-foreground/90 sm:text-base">
+              Experienced in architecting scalable systems with Next.js,
+              NestJS, and GenAI—focused on clean architecture, fast UX, and
+              reliable developer tooling.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

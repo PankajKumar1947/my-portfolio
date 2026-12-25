@@ -12,6 +12,7 @@ import {
   Github,
   Link2,
   Linkedin,
+  List,
   Twitter,
 } from "lucide-react";
 import { track } from "@vercel/analytics";
@@ -25,7 +26,6 @@ import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/types/notion.types";
 import { MarkdownContent } from "@/components/common/markdown-content";
 import {
-  MobileTableOfContents,
   TableOfContents,
   type TocHeading,
 } from "@/components/common/table-of-contents";
@@ -56,6 +56,8 @@ export function BlogViewer({ post }: BlogViewerProps) {
   const [showHeaderTitle, setShowHeaderTitle] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   const preview = articlePreviews[post.slug];
   const displayTitle = post.title || preview?.title || "";
@@ -126,6 +128,26 @@ export function BlogViewer({ post }: BlogViewerProps) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileTocOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileTocOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileTocOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [mobileTocOpen]);
+
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -141,9 +163,12 @@ export function BlogViewer({ post }: BlogViewerProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* Sticky Minimal Top Bar */}
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
+      {/* Fixed Minimal Top Bar */}
+      <header
+        ref={headerRef}
+        className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md"
+      >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Button
@@ -171,7 +196,25 @@ export function BlogViewer({ post }: BlogViewerProps) {
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
+            {headings.length >= 2 && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setMobileTocOpen((prev) => !prev)}
+                aria-label="Table of contents"
+                aria-expanded={mobileTocOpen}
+                className={cn(
+                  "cursor-pointer xl:hidden",
+                  mobileTocOpen
+                    ? "bg-accent text-brand"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <List className="h-4 w-4" />
+              </Button>
+            )}
+
             <Button
               variant="ghost"
               size="sm"
@@ -205,9 +248,47 @@ export function BlogViewer({ post }: BlogViewerProps) {
             style={{ width: `${progress}%` }}
           />
         </div>
+
+        {/* Responsive Section Links Dropdown */}
+        {mobileTocOpen && headings.length >= 2 && (
+          <div className="max-h-[65vh] overflow-y-auto border-t border-border/70 bg-background/95 px-4 py-3 shadow-lg backdrop-blur-md sm:px-6 xl:hidden">
+            <nav aria-label="Table of contents">
+              <p className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                <List className="h-3.5 w-3.5 text-brand" />
+                On this page
+              </p>
+              <ul className="space-y-1 text-sm">
+                {(() => {
+                  const minLevel = Math.min(...headings.map((h) => h.level));
+                  return headings.map((heading) => {
+                    const depth = heading.level - minLevel;
+                    return (
+                      <li key={heading.id}>
+                        <a
+                          href={`#${heading.id}`}
+                          onClick={() => setMobileTocOpen(false)}
+                          className={cn(
+                            "block rounded-lg px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground",
+                            depth === 0
+                              ? "font-medium"
+                              : depth === 1
+                                ? "pl-5 text-[13px]"
+                                : "pl-8 text-[13px]",
+                          )}
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    );
+                  });
+                })()}
+              </ul>
+            </nav>
+          </div>
+        )}
       </header>
 
-      <main className="flex-1 pb-20">
+      <main className="flex-1 pt-14 pb-20">
         <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
           <div className="mx-auto max-w-3xl xl:grid xl:max-w-none xl:grid-cols-[minmax(0,48rem)_15rem] xl:items-start xl:justify-between xl:gap-12">
             {/* Left / Main Column: Header, Cover, Article, Author, Bottom Nav */}
@@ -266,7 +347,6 @@ export function BlogViewer({ post }: BlogViewerProps) {
 
               {/* Article Body */}
               <article ref={articleRef} className="mt-9 min-w-0">
-                <MobileTableOfContents headings={headings} />
                 <MarkdownContent markdown={markdownContent} />
 
                 <Separator className="my-12 bg-border/70" />

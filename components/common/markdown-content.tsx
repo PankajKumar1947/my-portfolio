@@ -99,7 +99,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
   return (
     <>
       <div
-        className="prose prose-neutral dark:prose-invert max-w-none
+        className="prose prose-neutral dark:prose-invert w-full min-w-0 max-w-none
           prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground
           prose-h1:text-3xl prose-h1:mt-7 prose-h1:mb-3
           prose-h2:text-2xl sm:prose-h2:text-[1.65rem] prose-h2:mt-8 prose-h2:mb-3
@@ -110,10 +110,10 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
           prose-ul:list-disc prose-ul:pl-6 prose-ul:my-3.5 prose-ul:marker:text-brand
           prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-3.5 prose-ol:marker:text-brand prose-ol:marker:font-medium
           prose-li:text-[1.0625rem] prose-li:leading-[1.7] prose-li:text-foreground/85 prose-li:my-1
-          prose-a:text-primary prose-a:font-medium prose-a:underline prose-a:decoration-primary/35 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-a:transition-colors
+          prose-a:text-primary prose-a:font-medium prose-a:underline prose-a:decoration-primary/35 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-a:transition-colors prose-a:wrap-anywhere
           prose-blockquote:border-l-2 prose-blockquote:border-l-brand prose-blockquote:bg-muted/50 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic prose-blockquote:text-foreground/85 prose-blockquote:my-4 [&_blockquote_p]:my-0 [&_blockquote_p+p]:mt-2 [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none
           prose-pre:bg-transparent prose-pre:p-0 prose-pre:my-0
-          prose-code:font-mono prose-code:text-[0.875em] prose-code:font-normal prose-code:text-foreground prose-code:bg-muted prose-code:border prose-code:border-border/70 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+          prose-code:font-mono prose-code:text-[0.875em] prose-code:font-normal prose-code:text-foreground prose-code:bg-muted prose-code:border prose-code:border-border/70 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:wrap-anywhere prose-code:before:content-none prose-code:after:content-none
           prose-hr:border-border/70 prose-hr:my-6
           prose-th:text-left prose-th:font-semibold prose-th:text-foreground prose-td:text-foreground/85"
       >
