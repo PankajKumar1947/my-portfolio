@@ -34,6 +34,7 @@ export const notion = new Client({ auth: notionToken || "" });
 export const n2m = new NotionToMarkdown({ notionClient: notion });
 
 const memoryCache = new Map<string, { data: unknown; timestamp: number }>();
+const inflightRequests = new Map<string, Promise<unknown>>();
 const CACHE_TTL_MS = 60 * 1000;
 
 export async function cacheGetOrFetch<T>(
@@ -46,9 +47,23 @@ export async function cacheGetOrFetch<T>(
   if (cached && now - cached.timestamp < ttl) {
     return cached.data as T;
   }
-  const data = await fetchFn();
-  memoryCache.set(key, { data, timestamp: now });
-  return data;
+
+  const inflight = inflightRequests.get(key);
+  if (inflight) {
+    return inflight as Promise<T>;
+  }
+
+  const promise = fetchFn()
+    .then((data) => {
+      memoryCache.set(key, { data, timestamp: Date.now() });
+      return data;
+    })
+    .finally(() => {
+      inflightRequests.delete(key);
+    });
+
+  inflightRequests.set(key, promise);
+  return promise;
 }
 
 export const getCachedBlocksChildrenList = async (blockId: string): Promise<any> =>

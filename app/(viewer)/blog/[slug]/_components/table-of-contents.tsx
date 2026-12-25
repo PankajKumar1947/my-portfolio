@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, List } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,15 @@ interface TableOfContentsProps {
 
 export function TableOfContents({ headings }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!activeId || !navRef.current) return;
+    const activeLink = navRef.current.querySelector<HTMLAnchorElement>(
+      `a[href="#${CSS.escape(activeId)}"]`,
+    );
+    activeLink?.scrollIntoView({ block: "nearest" });
+  }, [activeId]);
 
   useEffect(() => {
     if (headings.length === 0) return;
@@ -71,7 +80,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
   }
 
   return (
-    <nav aria-label="Table of contents" className="space-y-3">
+    <nav ref={navRef} aria-label="Table of contents" className="space-y-3">
       <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
         <List className="h-3.5 w-3.5 text-brand" />
         <span>On this page</span>

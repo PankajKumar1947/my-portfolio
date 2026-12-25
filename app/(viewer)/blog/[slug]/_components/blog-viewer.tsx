@@ -356,7 +356,7 @@ export function BlogViewer({ post }: BlogViewerProps) {
 
             {/* Desktop Sticky Table of Contents */}
             {headings.length >= 2 && (
-              <aside className="hidden xl:sticky xl:top-24 xl:block">
+              <aside className="hidden xl:sticky xl:top-24 xl:block xl:max-h-[calc(100vh-7.5rem)] xl:overflow-y-auto xl:pr-2">
                 <TableOfContents headings={headings} />
               </aside>
             )}

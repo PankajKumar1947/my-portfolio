@@ -1,16 +1,24 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogViewer } from "./_components/blog-viewer";
-import { getNotionPost } from "@/services/notion.service";
+import { getNotionPost, getNotionPosts } from "@/services/notion.service";
 import type { BlogPost } from "@/types/notion.types";
 import { profile } from "@/config";
+
+export const revalidate = 60;
 
 interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function fetchBlog(slug: string): Promise<BlogPost | null> {
+const fetchBlog = cache(async (slug: string): Promise<BlogPost | null> => {
   return getNotionPost(slug);
+});
+
+export async function generateStaticParams() {
+  const posts = await getNotionPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
