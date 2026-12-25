@@ -1,4 +1,4 @@
-import { HeroWaves } from "./_components/hero-waves";
+import { HeroSection } from "./_components/hero-section";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -19,7 +19,6 @@ import {
   siteConfig,
 } from "@/config";
 import { ContactForm } from "./_components/contact-form";
-import { ProfileCode } from "./_components/profile-code";
 import { ProjectGrid } from "./_components/project-grid";
 import { TechStackGrid } from "@/components/common/tech-stack-grid";
 import { DisplayHeading } from "@/components/common/display-heading";
@@ -29,8 +28,6 @@ export const metadata = {
   description: siteConfig.description,
 };
 
-const action =
-  "flex items-center justify-center gap-1.5 min-[551px]:gap-3 h-11.5 min-[551px]:h-13 px-3 min-[551px]:px-6 rounded-xl border font-[550] text-sm min-[551px]:text-base tracking-[-.02em] transition hover:-translate-y-0.5";
 const split = "grid gap-9 min-[801px]:grid-cols-[36%_1fr] min-[801px]:gap-[5%]";
 const rows = "divide-y leading-[1.65] text-muted-foreground";
 const rowTitle = "text-[21px] font-[550] tracking-[-.035em] text-foreground";
@@ -39,40 +36,7 @@ const contactRow = "mt-4 flex items-center gap-3 text-[15px]";
 export default function HomePage() {
   return (
     <>
-      <section className="isolate pt-[clamp(42px,7vh,98px)] text-center">
-        <p className="inline-flex items-center gap-2.5 text-sm font-medium">
-          <span className="size-2 rounded-full bg-[#28aa61] ring-4 ring-[#28aa61]/12" />
-          Available for work
-        </p>
-        <DisplayHeading
-          as="h1"
-          hero
-          prefix="Hi, I’m"
-          accent={`${profile.name}.`}
-        />
-        <p className="mx-auto w-[87%] max-w-[28em] text-[clamp(18px,1.5vw,23px)] leading-normal tracking-tight text-balance text-muted-foreground">
-          I’m a full-stack developer based in India. I build web apps and AI
-          tools that help developers work faster.
-        </p>
-        <div className="mt-7.5 flex items-center justify-center gap-[11px]">
-          <Link
-            href="/projects"
-            className={`${action} border-transparent bg-brand text-white shadow-[inset_0_1px_#ffffff40,inset_0_-2px_#bc390d44,0_3px_8px_#cc460f20] hover:bg-[#d94312]`}
-          >
-            View projects <ArrowRight size={18} />
-          </Link>
-          <a
-            href="#contact"
-            className={`${action} border-input bg-card hover:bg-accent`}
-          >
-            <Mail size={18} /> Get in touch
-          </a>
-        </div>
-        <div className="relative pt-12 pb-[65px] min-[801px]:pt-15 min-[801px]:pb-[90px]">
-          <HeroWaves />
-          <ProfileCode />
-        </div>
-      </section>
+      <HeroSection />
 
       <div className="mx-auto w-[88%] max-w-[1160px] *:border-t *:py-[clamp(48px,6vw,88px)]">
         <section>

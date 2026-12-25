@@ -3,6 +3,7 @@ interface DisplayHeadingProps {
   id?: string;
   prefix?: string;
   accent: string;
+  suffix?: string;
   hero?: boolean;
 }
 
@@ -11,6 +12,7 @@ export function DisplayHeading({
   id,
   prefix,
   accent,
+  suffix,
   hero,
 }: DisplayHeadingProps) {
   const size = hero
@@ -26,9 +28,10 @@ export function DisplayHeading({
     >
       {prefix}{" "}
       <span
-        className={`font-serif font-normal leading-none tracking-[-.067em] whitespace-nowrap text-brand ${hero ? "max-[801px]:block" : ""}`}
+        className={`font-serif font-normal leading-none tracking-[-.067em] whitespace-nowrap ${hero ? "max-[801px]:block" : ""}`}
       >
-        {accent}
+        <span className="text-brand">{accent}</span>
+        {suffix}
       </span>
     </Heading>
   );

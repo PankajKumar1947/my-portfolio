@@ -1,45 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { useRef, useState, type ReactNode } from "react";
+import { PaginationControls } from "./pagination-controls";
 
 interface InfiniteBlogsProps {
   children: ReactNode[];
   batchSize: number;
-  moreLabel: string;
+  moreLabel?: string;
 }
 
-export function InfiniteBlogs({
-  children,
-  batchSize,
-  moreLabel,
-}: InfiniteBlogsProps) {
-  const [count, setCount] = useState(batchSize);
-  const trigger = useRef<HTMLButtonElement>(null);
+export function InfiniteBlogs({ children, batchSize }: InfiniteBlogsProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const topRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const button = trigger.current;
-    if (!button || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setCount(count + batchSize);
-    });
-    observer.observe(button);
-    return () => observer.disconnect();
-  }, [count, batchSize, children.length]);
+  const totalPages = Math.max(1, Math.ceil(children.length / batchSize));
+  const start = (currentPage - 1) * batchSize;
+  const visibleChildren = children.slice(start, start + batchSize);
+
+  function goToPage(page: number) {
+    if (page < 1 || page > totalPages || page === currentPage) return;
+    setCurrentPage(page);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
     <>
-      {children.slice(0, count)}
-      {count < children.length && (
-        <Button
-          ref={trigger}
-          variant="outline"
-          className="col-span-full justify-self-center"
-          onClick={() => setCount(count + batchSize)}
-        >
-          {moreLabel}
-        </Button>
-      )}
+      <span ref={topRef} className="sr-only col-span-full scroll-mt-24" />
+      {visibleChildren}
+      <PaginationControls
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={goToPage}
+        ariaLabel="Blog pagination"
+        className="col-span-full mt-6"
+      />
     </>
   );
 }

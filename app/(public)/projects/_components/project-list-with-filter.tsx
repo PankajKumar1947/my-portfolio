@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Popover } from "radix-ui";
+import { Button } from "@/components/ui/button";
 import { ProjectGrid } from "../../_components/project-grid";
 import { FilterGroup } from "./filter-group";
 import type { IProject } from "@/types/project.types";
@@ -105,9 +106,11 @@ export function ProjectListWithFilter({ projects }: { projects: IProject[] }) {
                   >
                     Clear filters
                   </button>
-                  <Popover.Close className="cursor-pointer rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground">
-                    Show {filtered.length}{" "}
-                    {filtered.length === 1 ? "project" : "projects"}
+                  <Popover.Close asChild>
+                    <Button variant="brand">
+                      Show {filtered.length}{" "}
+                      {filtered.length === 1 ? "project" : "projects"}
+                    </Button>
                   </Popover.Close>
                 </div>
               </Popover.Content>

@@ -49,4 +49,5 @@ export interface NoteSummary extends Pick<
 export interface NotesBatch {
   notes: NoteSummary[];
   nextCursor: string | null;
+  totalPages: number;
 }

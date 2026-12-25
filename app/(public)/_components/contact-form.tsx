@@ -120,8 +120,9 @@ export function ContactForm() {
 
         <Button
           type="submit"
-          size="lg"
-          className="h-12 w-full shadow-sm"
+          variant="brand"
+          size="cta"
+          className="w-full"
           disabled={isPending}
         >
           {isPending ? (

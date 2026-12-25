@@ -9,7 +9,7 @@ export const blogContent = {
   more: "Load more articles",
 } as const;
 
-export const blogBatchSize = 4;
+export const blogBatchSize = 10;
 
 interface ArticlePreview {
   title: string;

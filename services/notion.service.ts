@@ -134,10 +134,19 @@ export async function getNotionNotes() {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export async function getNotesBatch(after?: string): Promise<NotesBatch> {
+export async function getNotesBatch(
+  after?: string,
+  page?: number,
+): Promise<NotesBatch> {
   const index = await getNotionNotes();
-  const start = after ? index.findIndex((note) => note._id === after) + 1 : 0;
-  if (after && !start) throw new Error("Notebook cursor expired");
+  const totalPages = Math.max(1, Math.ceil(index.length / NOTES_BATCH_SIZE));
+  const start =
+    page && page >= 1
+      ? (page - 1) * NOTES_BATCH_SIZE
+      : after
+        ? index.findIndex((note) => note._id === after) + 1
+        : 0;
+  if (after && !page && !start) throw new Error("Notebook cursor expired");
   const batch = index.slice(start, start + NOTES_BATCH_SIZE);
   const notes = await Promise.all(
     batch.map(async ({ _id, title, slug, createdAt, hasChildren }) => {
@@ -156,6 +165,7 @@ export async function getNotesBatch(after?: string): Promise<NotesBatch> {
     notes,
     nextCursor:
       start + batch.length < index.length ? batch[batch.length - 1]._id : null,
+    totalPages,
   };
 }
 

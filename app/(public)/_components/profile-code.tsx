@@ -36,8 +36,8 @@ export function ProfileCode() {
   }
 
   return (
-    <div className="mx-auto w-[89%] max-w-[630px] rounded-[20px] border border-[#161617] bg-linear-125 from-[#29292b] to-[#19191b] text-left shadow-[0_32px_45px_-20px_#53240850,0_9px_18px_#502a0c18,inset_0_1px_1px_#ffffff44,0_0_0_5px_#ffffff55]">
-      <div className="relative flex h-10.5 items-center justify-center border-b border-white/8 text-xs font-medium text-[#c9c9cb] min-[551px]:h-12.5 min-[551px]:text-sm">
+    <div className="w-full rounded-2xl border border-[#161617] bg-linear-125 from-[#29292b] to-[#19191b] text-left shadow-[0_24px_48px_-18px_rgba(0,0,0,0.28),inset_0_1px_1px_#ffffff22] dark:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.65),inset_0_1px_1px_#ffffff22]">
+      <div className="relative flex h-10 items-center justify-center border-b border-white/8 text-xs font-medium text-[#c9c9cb] min-[551px]:h-11 min-[551px]:text-sm">
         <span
           className="absolute left-3.5 flex gap-1.25 *:size-2.25 *:rounded-full min-[551px]:left-5 min-[551px]:gap-1.75 min-[551px]:*:size-2.75"
           aria-hidden="true"
