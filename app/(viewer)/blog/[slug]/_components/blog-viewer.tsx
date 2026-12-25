@@ -23,12 +23,12 @@ import { profile } from "@/config";
 import { articlePreviews } from "@/lib/content/blog";
 import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/types/notion.types";
-import { MarkdownContent } from "./markdown-content";
+import { MarkdownContent } from "@/components/common/markdown-content";
 import {
   MobileTableOfContents,
   TableOfContents,
   type TocHeading,
-} from "./table-of-contents";
+} from "@/components/common/table-of-contents";
 
 interface BlogViewerProps {
   post: BlogPost;
@@ -72,14 +72,18 @@ export function BlogViewer({ post }: BlogViewerProps) {
     const container = articleRef.current;
     if (!container) return;
 
-    const nodes = container.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id]");
+    const nodes = container.querySelectorAll<HTMLHeadingElement>(
+      "h1[id], h2[id], h3[id]",
+    );
     const extracted: TocHeading[] = Array.from(nodes).map((node) => {
       // Strip the trailing '#' autolink character if present
       const rawText = (node.textContent ?? "").replace(/#$/, "").trim();
+      const level =
+        node.tagName === "H1" ? 1 : node.tagName === "H2" ? 2 : 3;
       return {
         id: node.id,
         text: rawText,
-        level: node.tagName === "H3" ? 3 : 2,
+        level,
       };
     });
 

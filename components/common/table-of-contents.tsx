@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export interface TocHeading {
   id: string;
   text: string;
-  level: 2 | 3;
+  level: 1 | 2 | 3;
 }
 
 interface TableOfContentsProps {
@@ -47,7 +47,6 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         return;
       }
 
-      // Offset accounts for sticky header (~56px) + comfortable reading margin
       const offset = 128;
       let currentId = elements[0].id;
 
@@ -79,6 +78,8 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     return null;
   }
 
+  const minLevel = Math.min(...headings.map((h) => h.level));
+
   return (
     <nav ref={navRef} aria-label="Table of contents" className="space-y-3">
       <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
@@ -89,6 +90,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
       <ul className="space-y-1.5 border-l border-border/80 text-sm">
         {headings.map((heading) => {
           const isActive = activeId === heading.id;
+          const depth = heading.level - minLevel;
           return (
             <li key={heading.id}>
               <a
@@ -96,7 +98,11 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                 onClick={() => setActiveId(heading.id)}
                 className={cn(
                   "-ml-px block border-l-2 py-1 pr-2 leading-snug transition-colors",
-                  heading.level === 3 ? "pl-6 text-[13px]" : "pl-3.5",
+                  depth === 0
+                    ? "pl-3.5"
+                    : depth === 1
+                      ? "pl-6 text-[13px]"
+                      : "pl-8 text-[13px]",
                   isActive
                     ? "border-brand font-medium text-foreground"
                     : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
@@ -118,6 +124,8 @@ export function MobileTableOfContents({ headings }: TableOfContentsProps) {
   if (headings.length < 2) {
     return null;
   }
+
+  const minLevel = Math.min(...headings.map((h) => h.level));
 
   return (
     <div className="mb-8 rounded-2xl border border-border bg-card/60 xl:hidden">
@@ -141,20 +149,27 @@ export function MobileTableOfContents({ headings }: TableOfContentsProps) {
 
       {open && (
         <ul className="space-y-1 border-t border-border/70 px-4 py-3 text-sm">
-          {headings.map((heading) => (
-            <li key={heading.id}>
-              <a
-                href={`#${heading.id}`}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "block rounded-md py-1 text-muted-foreground transition-colors hover:text-foreground",
-                  heading.level === 3 ? "pl-4 text-[13px]" : "font-medium",
-                )}
-              >
-                {heading.text}
-              </a>
-            </li>
-          ))}
+          {headings.map((heading) => {
+            const depth = heading.level - minLevel;
+            return (
+              <li key={heading.id}>
+                <a
+                  href={`#${heading.id}`}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "block rounded-md py-1 text-muted-foreground transition-colors hover:text-foreground",
+                    depth === 0
+                      ? "font-medium"
+                      : depth === 1
+                        ? "pl-4 text-[13px]"
+                        : "pl-7 text-[13px]",
+                  )}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
