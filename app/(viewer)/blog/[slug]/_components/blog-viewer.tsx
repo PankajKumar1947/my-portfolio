@@ -1,61 +1,66 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
-import { profile } from "@/config";
-import { ThemeToggle } from "@/components/common/theme-toggle";
-import type { BlogPost } from "@/types/notion.types";
 import Image from "next/image";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkEmoji from "remark-emoji";
-import remarkBreaks from "remark-breaks";
-import rehypeRaw from "rehype-raw";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
-import { Copy, Check, Clock } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowUp,
+  Calendar,
+  Check,
+  Clock3,
+  Github,
+  Link2,
+  Linkedin,
+  Twitter,
+} from "lucide-react";
 import { track } from "@vercel/analytics";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/common/theme-toggle";
+import { profile } from "@/config";
+import { articlePreviews } from "@/lib/content/blog";
+import { cn } from "@/lib/utils";
+import type { BlogPost } from "@/types/notion.types";
+import { MarkdownContent } from "./markdown-content";
+import {
+  MobileTableOfContents,
+  TableOfContents,
+  type TocHeading,
+} from "./table-of-contents";
 
 interface BlogViewerProps {
   post: BlogPost;
 }
 
-const CopyButton = ({ content }: { content: string }) => {
-  const [copied, setCopied] = useState(false);
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-medium text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
-    >
-      {copied ? (
-        <>
-          <Check className="h-3 w-3 text-green-500" />
-          <span>Copied</span>
-        </>
-      ) : (
-        <>
-          <Copy className="h-3 w-3" />
-          <span>Copy</span>
-        </>
-      )}
-    </button>
-  );
-};
+const authorSocials = [
+  { icon: Github, href: profile.socials.github, label: "GitHub" },
+  { icon: Linkedin, href: profile.socials.linkedin, label: "LinkedIn" },
+  { icon: Twitter, href: profile.socials.twitter, label: "Twitter" },
+];
 
 export function BlogViewer({ post }: BlogViewerProps) {
+  const articleRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  const [headings, setHeadings] = useState<TocHeading[]>([]);
+  const [progress, setProgress] = useState(0);
+  const [showHeaderTitle, setShowHeaderTitle] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const preview = articlePreviews[post.slug];
+  const displayTitle = post.title || preview?.title || "";
+  const markdownContent = post.content?.markdown || "";
+
   useEffect(() => {
     track("blog_view", {
       slug: post.slug,
@@ -63,185 +68,317 @@ export function BlogViewer({ post }: BlogViewerProps) {
     });
   }, [post.slug, post.title]);
 
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+  useEffect(() => {
+    const container = articleRef.current;
+    if (!container) return;
 
-  const markdownContent = post.content?.markdown || "";
+    const nodes = container.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id]");
+    const extracted: TocHeading[] = Array.from(nodes).map((node) => {
+      // Strip the trailing '#' autolink character if present
+      const rawText = (node.textContent ?? "").replace(/#$/, "").trim();
+      return {
+        id: node.id,
+        text: rawText,
+        level: node.tagName === "H3" ? 3 : 2,
+      };
+    });
+
+    setHeadings(extracted);
+  }, [markdownContent]);
+
+  useEffect(() => {
+    let frameId = 0;
+
+    const updateScrollState = () => {
+      const scrollY = window.scrollY;
+      setShowBackToTop(scrollY > 450);
+
+      if (titleRef.current) {
+        const rect = titleRef.current.getBoundingClientRect();
+        setShowHeaderTitle(rect.bottom < 56);
+      }
+
+      if (articleRef.current) {
+        const rect = articleRef.current.getBoundingClientRect();
+        const articleTop = rect.top + scrollY;
+        const articleHeight = rect.height;
+        const viewportHeight = window.innerHeight;
+        const scrollable = Math.max(1, articleHeight - viewportHeight * 0.5);
+        const current = Math.min(Math.max(scrollY - articleTop + 120, 0), scrollable);
+        setProgress(Math.round((current / scrollable) * 100));
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-(--max-width) items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" asChild title="Back to Blog">
+      {/* Sticky Minimal Top Bar */}
+      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="-ml-2 gap-1.5 text-muted-foreground hover:text-foreground"
+            >
               <Link href="/blog">
                 <ArrowLeft className="h-4 w-4" />
+                <span className="hidden sm:inline">Blog</span>
               </Link>
             </Button>
-            <h1 className="text-lg font-semibold tracking-tight truncate max-w-[200px] sm:max-w-md text-foreground">
-              {post.title}
-            </h1>
+
+            <span
+              aria-hidden={!showHeaderTitle}
+              className={cn(
+                "truncate text-sm font-medium text-foreground transition-all duration-200",
+                showHeaderTitle
+                  ? "translate-y-0 opacity-100"
+                  : "pointer-events-none translate-y-1 opacity-0",
+              )}
+            >
+              {displayTitle}
+            </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleCopyLink}
+              aria-label="Copy article link"
+              className="cursor-pointer gap-1.5 text-muted-foreground hover:text-foreground"
+            >
+              {linkCopied ? (
+                <>
+                  <Check className="h-4 w-4 text-emerald-500" />
+                  <span className="hidden text-xs sm:inline">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-4 w-4" />
+                  <span className="hidden text-xs sm:inline">Share</span>
+                </>
+              )}
+            </Button>
             <ThemeToggle />
           </div>
+        </div>
+
+        {/* Reading Progress Bar */}
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-transparent"
+        >
+          <div
+            className="h-full bg-brand transition-[width] duration-75 ease-out"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </header>
 
       <main className="flex-1 pb-20">
-        <div className="mx-auto max-w-(--max-width) px-4 pt-8 sm:px-6 lg:px-8">
-          <article className="bg-card/50 backdrop-blur-sm border border-border/50 p-4 sm:p-8 lg:p-12 rounded-3xl overflow-hidden shadow-2xl">
-            {post.coverImage?.url && (
-              <div className="relative mb-8 h-[250px] sm:h-[400px] w-full overflow-hidden rounded-2xl shadow-xl">
-                <Image
-                  src={post.coverImage.url}
-                  alt={post.title}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            )}
+        <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+          <div className="mx-auto max-w-3xl xl:grid xl:max-w-none xl:grid-cols-[minmax(0,48rem)_15rem] xl:items-start xl:justify-between xl:gap-12">
+            {/* Left / Main Column: Header, Cover, Article, Author, Bottom Nav */}
+            <div className="min-w-0">
+              {/* Editorial Article Header */}
+              <header>
+                <div className="mb-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm text-muted-foreground">
+                  <time
+                    dateTime={post.publishedAt}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    <Calendar className="h-3.5 w-3.5 text-brand" />
+                    {dateFormat.format(new Date(post.publishedAt))}
+                  </time>
 
-            <div className="mb-8 text-center max-w-3xl mx-auto">
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl mb-6 bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                {post.title}
-              </h1>
-
-              <div className="flex flex-col items-center gap-4">
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-3">
-                    <Avatar className="h-8 w-8 border-2 border-primary/20">
-                      <AvatarFallback className="bg-primary/10 text-primary text-xs font-bold uppercase">
-                        {profile.name.charAt(0)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="font-semibold text-foreground">{profile.name}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-primary/60" />
-                    <span>{formattedDate}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-primary/60" />
-                    <span>{post.readTimeInMinutes} min read</span>
-                  </div>
+                  {post.readTimeInMinutes > 0 && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="text-muted-foreground/50"
+                      >
+                        •
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock3 className="h-3.5 w-3.5 text-brand" />
+                        {post.readTimeInMinutes} min read
+                      </span>
+                    </>
+                  )}
                 </div>
-              </div>
-            </div>
 
-            <Separator className="my-10 bg-border/40" />
+                <h1
+                  ref={titleRef}
+                  className="text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+                >
+                  {displayTitle}
+                </h1>
 
-            <div className="prose dark:prose-invert prose-slate max-w-none 
-              prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-20
-              prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl
-              prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6
-              prose-ul:list-disc prose-ul:pl-6 prose-ul:my-6 prose-ul:marker:text-primary
-              prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-6 prose-ol:marker:text-primary
-              prose-li:text-muted-foreground prose-li:my-2
-              prose-a:text-primary hover:prose-a:underline 
-              prose-pre:bg-transparent prose-pre:p-0
-              prose-blockquote:border-l-primary prose-blockquote:bg-primary/5 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-blockquote:italic prose-blockquote:text-muted-foreground
-              prose-code:text-primary prose-code:bg-primary/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
-              prose-a:text-primary hover:prose-a:underline">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm, remarkEmoji, remarkBreaks]}
-                rehypePlugins={[rehypeRaw, rehypeSlug, [rehypeAutolinkHeadings, { behavior: "append", content: { type: "text", value: "" } }]]}
-                components={{
-                  code({ inline, className, children, ...props }: React.ComponentPropsWithoutRef<'code'> & { inline?: boolean }) {
-                    const match = /language-(\w+)/.exec(className || "");
-                    const codeContent = String(children).replace(/\n$/, "");
+                <Separator className="mt-8 bg-border/70" />
+              </header>
 
-                    return !inline && match ? (
-                      <div className="not-prose overflow-hidden rounded-2xl border border-border/50 shadow-2xl bg-[#282c34]">
-                        <div className="flex items-center justify-between bg-black/20 px-5 py-2.5 border-b border-white/5">
-                          <div className="flex items-center gap-2">
-                            <div className="flex gap-1.5 mr-2">
-                              <div className="h-3 w-3 rounded-full bg-[#ff5f56]" />
-                              <div className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
-                              <div className="h-3 w-3 rounded-full bg-[#27c93f]" />
-                            </div>
-                            <span className="text-[11px] font-bold tracking-wider text-zinc-400 uppercase">
-                              {match[1]}
-                            </span>
-                          </div>
-                          <CopyButton content={codeContent} />
-                        </div>
-                        <SyntaxHighlighter
-                          style={oneDark as unknown as { [key: string]: React.CSSProperties }}
-                          language={match[1]}
-                          PreTag="div"
-                          showLineNumbers={true}
-                          lineNumberStyle={{
-                            minWidth: "2.5em",
-                            paddingRight: "1em",
-                            color: "rgba(255,255,255,0.2)",
-                            textAlign: "right",
-                            userSelect: "none",
-                          }}
-                          customStyle={{
-                            margin: 0,
-                            padding: "1rem",
-                            fontSize: "0.9rem",
-                            background: "transparent",
-                            lineHeight: "1.6",
-                          }}
-                        >
-                          {codeContent}
-                        </SyntaxHighlighter>
-                      </div>
-                    ) : (
-                      <code className={className} {...props}>
-                        {children}
-                      </code>
-                    );
-                  },
-                  img: ({ node, ...props }: React.ComponentPropsWithoutRef<'img'> & { node?: unknown }) => (
-                    <img
-                      {...props}
-                      className="mx-auto rounded-xl shadow-lg border border-border/10 my-4"
-                      loading="lazy"
+              {/* Cover Image */}
+              {post.coverImage?.url && (
+                <div className="mt-8">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border/70 bg-muted/30 shadow-sm">
+                    <Image
+                      src={post.coverImage.url}
+                      alt={displayTitle}
+                      fill
+                      className="object-cover"
+                      priority
                     />
-                  ),
-                  a: ({ node, ...props }: React.ComponentPropsWithoutRef<'a'> & { node?: unknown }) => {
-                    const isInternal = props.href?.startsWith("#");
-                    return (
-                      <a
-                        {...props}
-                        target={isInternal ? undefined : "_blank"}
-                        rel={isInternal ? undefined : "noopener noreferrer"}
-                      />
-                    );
-                  },
-                }}
-              >
-                {markdownContent}
-              </ReactMarkdown>
+                  </div>
+                </div>
+              )}
+
+              {/* Article Body */}
+              <article ref={articleRef} className="mt-9 min-w-0">
+                <MobileTableOfContents headings={headings} />
+                <MarkdownContent markdown={markdownContent} />
+
+                <Separator className="my-12 bg-border/70" />
+
+                {/* Author Card */}
+                <section
+                  aria-label="About the author"
+                  className="flex flex-col items-center gap-5 rounded-2xl border border-border bg-card p-6 text-center sm:flex-row sm:items-start sm:p-7 sm:text-left"
+                >
+                  <Avatar className="h-16 w-16 shrink-0 border border-border">
+                    <AvatarImage
+                      src={profile.profileImage}
+                      alt={profile.name}
+                    />
+                    <AvatarFallback className="bg-primary/10 text-xl font-bold text-primary uppercase">
+                      {profile.name.charAt(0)}
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+                      <div>
+                        <h2 className="text-lg font-semibold text-foreground">
+                          {profile.name}
+                        </h2>
+                        <p className="text-xs font-medium text-primary">
+                          {profile.tagline}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {authorSocials.map(({ icon: Icon, href, label }) => (
+                          <a
+                            key={label}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={label}
+                            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                          >
+                            <Icon className="h-4 w-4" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {profile.bio}
+                    </p>
+                  </div>
+                </section>
+
+                {/* Bottom Navigation */}
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                  <Button variant="outline" asChild className="gap-2">
+                    <Link href="/blog">
+                      <ArrowLeft className="h-4 w-4" />
+                      Back to all articles
+                    </Link>
+                  </Button>
+
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      onClick={handleCopyLink}
+                      className="cursor-pointer gap-2"
+                    >
+                      {linkCopied ? (
+                        <>
+                          <Check className="h-4 w-4 text-emerald-500" />
+                          Link copied
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="h-4 w-4" />
+                          Copy link
+                        </>
+                      )}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={scrollToTop}
+                      className="cursor-pointer gap-1.5 text-muted-foreground hover:text-foreground"
+                    >
+                      <ArrowUp className="h-4 w-4" />
+                      Top
+                    </Button>
+                  </div>
+                </div>
+              </article>
             </div>
 
-            <div className="space-y-12 pt-10">
-              <div className="flex flex-col sm:flex-row items-center gap-6 p-8 rounded-3xl bg-muted/20 border border-border/50">
-                <Avatar className="h-20 w-20 border-4 border-primary/10">
-                  <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold uppercase">
-                    {profile.name.charAt(0)}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="text-center sm:text-left flex-1">
-                  <h4 className="text-xl font-bold text-foreground mb-1">{profile.name}</h4>
-                  <p className="text-muted-foreground text-sm mb-4">{profile.tagline}</p>
-                  <p className="text-xs text-muted-foreground/60 leading-relaxed max-w-xl">
-                    Software Engineer sharing knowledge on web development. Follow along on my coding journey!
-                  </p>
-                </div>
-              </div>
-            </div>
-          </article>
+            {/* Desktop Sticky Table of Contents */}
+            {headings.length >= 2 && (
+              <aside className="hidden xl:sticky xl:top-24 xl:block">
+                <TableOfContents headings={headings} />
+              </aside>
+            )}
+          </div>
         </div>
       </main>
+
+      {/* Floating Back to Top */}
+      <Button
+        variant="outline"
+        size="icon"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        className={cn(
+          "fixed right-5 bottom-5 z-40 size-10 cursor-pointer rounded-full border-border bg-background/90 shadow-md backdrop-blur-sm transition-all duration-200 hover:border-brand/60 hover:text-primary",
+          showBackToTop
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-3 opacity-0",
+        )}
+      >
+        <ArrowUp className="h-4 w-4" />
+      </Button>
     </div>
   );
 }
