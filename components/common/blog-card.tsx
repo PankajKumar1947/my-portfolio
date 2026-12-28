@@ -30,8 +30,8 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 const layout =
-  "grid h-full grid-cols-[4rem_1fr] items-start gap-4 rounded-2xl p-3 shadow-none sm:grid-cols-[8rem_1fr] sm:items-stretch sm:gap-5";
-const coverSize = "aspect-square rounded-xl sm:aspect-auto sm:min-h-40";
+  "grid h-full grid-cols-[4rem_1fr] items-start gap-4 rounded-2xl border-0 p-3 shadow-none dark:border sm:grid-cols-[7rem_1fr] sm:items-stretch sm:gap-4";
+const coverSize = "aspect-square rounded-xl sm:aspect-auto sm:min-h-36";
 
 function ArticleCover({ topic }: { topic: keyof typeof covers }) {
   const cover = covers[topic];
@@ -81,12 +81,12 @@ export function BlogCard({ post }: { post: BlogPost }) {
         )}
       >
         <ArticleCover topic={preview?.cover ?? "default"} />
-        <div className="flex min-w-0 flex-col gap-3 py-1 pr-1 sm:py-2 sm:pr-3">
-          <h2 className="text-lg font-semibold wrap-anywhere text-balance transition-colors group-hover:text-primary sm:text-xl">
+        <div className="flex min-w-0 flex-col gap-2 py-1 pr-1 sm:pr-2">
+          <h2 className="text-base font-semibold wrap-anywhere text-balance transition-colors group-hover:text-primary sm:text-lg">
             {preview?.title ?? post.title}
           </h2>
           {post.brief && (
-            <CardDescription className="line-clamp-3">
+            <CardDescription className="line-clamp-3 leading-relaxed tracking-wide">
               {post.brief}
             </CardDescription>
           )}

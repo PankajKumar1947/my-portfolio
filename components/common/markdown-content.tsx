@@ -101,15 +101,15 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
       <div
         className="prose prose-neutral dark:prose-invert w-full min-w-0 max-w-none
           prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground
-          prose-h1:text-3xl prose-h1:mt-7 prose-h1:mb-3
-          prose-h2:text-2xl sm:prose-h2:text-[1.65rem] prose-h2:mt-8 prose-h2:mb-3
-          prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-2
-          prose-h4:text-lg prose-h4:mt-4 prose-h4:mb-1.5
-          prose-p:text-[1.0625rem] prose-p:leading-[1.75] prose-p:text-foreground/85 prose-p:my-3.5
+          prose-h1:text-2xl prose-h1:mt-7 prose-h1:mb-3
+          prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-3
+          prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-2
+          prose-h4:text-base prose-h4:mt-4 prose-h4:mb-1.5
+          prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground/85 prose-p:my-3
           prose-strong:font-semibold prose-strong:text-foreground
           prose-ul:list-disc prose-ul:pl-6 prose-ul:my-3.5 prose-ul:marker:text-brand
           prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-3.5 prose-ol:marker:text-brand prose-ol:marker:font-medium
-          prose-li:text-[1.0625rem] prose-li:leading-[1.7] prose-li:text-foreground/85 prose-li:my-1
+          prose-li:text-base prose-li:leading-relaxed prose-li:text-foreground/85 prose-li:my-1
           prose-a:text-primary prose-a:font-medium prose-a:underline prose-a:decoration-primary/35 prose-a:underline-offset-4 hover:prose-a:decoration-primary prose-a:transition-colors prose-a:wrap-anywhere
           prose-blockquote:border-l-2 prose-blockquote:border-l-brand prose-blockquote:bg-muted/50 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic prose-blockquote:text-foreground/85 prose-blockquote:my-4 [&_blockquote_p]:my-0 [&_blockquote_p+p]:mt-2 [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none
           prose-pre:bg-transparent prose-pre:p-0 prose-pre:my-0
@@ -252,7 +252,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
               alt,
               ...props
             }: React.ComponentPropsWithoutRef<"img">) => (
-              <figure className="not-prose my-5 flex justify-center">
+              <span className="not-prose my-5 flex justify-center">
                 <button
                   type="button"
                   onClick={() => {
@@ -272,7 +272,7 @@ export function MarkdownContent({ markdown }: MarkdownContentProps) {
                     loading="lazy"
                   />
                 </button>
-              </figure>
+              </span>
             ),
             a: ({
               href,

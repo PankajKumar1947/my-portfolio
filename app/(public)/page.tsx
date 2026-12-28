@@ -30,15 +30,15 @@ export const metadata = {
 
 const split = "grid gap-9 min-[801px]:grid-cols-[36%_1fr] min-[801px]:gap-[5%]";
 const rows = "divide-y leading-[1.65] text-muted-foreground";
-const rowTitle = "text-[21px] font-[550] tracking-[-.035em] text-foreground";
-const contactRow = "mt-4 flex items-center gap-3 text-[15px]";
+const rowTitle = "text-lg font-semibold text-foreground";
+const contactRow = "mt-4 flex items-center gap-3 text-sm";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
 
-      <div className="mx-auto w-[88%] max-w-[1160px] *:border-t *:py-[clamp(48px,6vw,88px)]">
+      <div className="mx-auto w-[88%] max-w-[1160px] *:border-t *:py-10 sm:*:py-14">
         <section>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <DisplayHeading prefix="Selected" accent="projects" />
@@ -49,7 +49,7 @@ export default function HomePage() {
               All projects <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="mt-9">
+          <div className="mt-6">
             <ProjectGrid projects={projects.slice(0, 3)} />
           </div>
         </section>
@@ -65,9 +65,9 @@ export default function HomePage() {
               <FileText size={17} /> View résumé <ArrowUpRight size={16} />
             </a>
           </div>
-          <ol className="mt-10 sm:mt-14">
+          <ol className="mt-7 sm:mt-9">
             {experiences.map((exp, index) => (
-              <li key={exp.id} className="relative pb-12 last:pb-0">
+              <li key={exp.id} className="relative pb-9 last:pb-0">
                 {index < experiences.length - 1 && (
                   <span
                     aria-hidden="true"
@@ -86,10 +86,10 @@ export default function HomePage() {
                       aria-hidden="true"
                     />
                     <span>
-                      <strong className="block text-xl font-semibold tracking-[-.04em] group-hover:text-primary sm:text-2xl">
+                      <strong className="block text-lg font-semibold group-hover:text-primary sm:text-xl">
                         {exp.role}
                       </strong>
-                      <span className="mt-1 block text-sm text-muted-foreground sm:text-base">
+                      <span className="mt-1 block text-sm text-muted-foreground">
                         {exp.company}
                       </span>
                     </span>
@@ -100,8 +100,8 @@ export default function HomePage() {
                       />
                     </span>
                   </summary>
-                  <div className="mt-5.5 ml-9 min-[801px]:mr-12 min-[801px]:ml-62">
-                    <ul className="list-disc space-y-3 pl-4 text-sm leading-6 text-muted-foreground marker:text-primary sm:text-base">
+                  <div className="mt-4 ml-9 min-[801px]:mr-12 min-[801px]:ml-62">
+                    <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed tracking-wide text-muted-foreground marker:text-primary">
                       {[exp.description].flat().map((point) => (
                         <li key={point}>{point}</li>
                       ))}
@@ -123,24 +123,24 @@ export default function HomePage() {
           <DisplayHeading prefix="My" accent="Education" />
           <div className={rows}>
             {educations.map((edu) => (
-              <div key={edu.id} className="py-6.5 first:pt-0 last:pb-0">
+              <div key={edu.id} className="py-5 first:pt-0 last:pb-0">
                 <small className="mb-2.5 block font-mono text-[13px] leading-[normal]">
                   {edu.duration}
                 </small>
                 <h3 className={rowTitle}>{edu.degree}</h3>
                 <p>{edu.institution}</p>
-                <p className="mt-2 text-sm">{edu.description}</p>
+                <p className="mt-2 text-sm leading-relaxed tracking-wide">{edu.description}</p>
               </div>
             ))}
           </div>
         </section>
         <section
           id="contact"
-          className={`${split} scroll-mt-20 md:scroll-mt-[90px]`}
+          className={`${split} scroll-mt-16 md:scroll-mt-18`}
         >
           <div>
             <DisplayHeading prefix="Get in" accent="touch" />
-            <p className="my-6 max-w-xs text-muted-foreground">
+            <p className="my-6 max-w-xs text-muted-foreground leading-relaxed tracking-wide">
               I’m available for freelance projects and full-time roles.
             </p>
             <a

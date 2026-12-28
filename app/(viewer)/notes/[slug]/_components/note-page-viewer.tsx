@@ -48,6 +48,7 @@ export function NotePageViewer({
   const [linkCopied, setLinkCopied] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<"pages" | "toc" | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
 
   const sortedPages = [...(note?.pages ?? [])].sort(
     (a, b) => a.order - b.order,
@@ -138,7 +139,10 @@ export function NotePageViewer({
       if (e.key === "Escape") setMobilePanel(null);
     };
     const onPointerDown = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      const inHeader = headerRef.current?.contains(target) ?? false;
+      const inDrawer = drawerRef.current?.contains(target) ?? false;
+      if (!inHeader && !inDrawer) {
         setMobilePanel(null);
       }
     };
@@ -367,6 +371,7 @@ export function NotePageViewer({
           />
 
           <aside
+            ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label="Notebook pages"
@@ -453,7 +458,7 @@ export function NotePageViewer({
 
                 <h1
                   ref={titleRef}
-                  className="text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+                  className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl"
                 >
                   {currentPage?.title ?? note.title}
                 </h1>

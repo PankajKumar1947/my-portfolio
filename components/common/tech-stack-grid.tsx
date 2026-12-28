@@ -94,7 +94,7 @@ function SkillIcon({ name }: { name: string }) {
   if (!logo) {
     const Icon = symbols[name] ?? Terminal;
     return (
-      <Icon aria-hidden="true" size={18} className="text-muted-foreground" />
+      <Icon aria-hidden="true" size={18} className="shrink-0 text-muted-foreground" />
     );
   }
 
@@ -127,14 +127,14 @@ function SkillIcon({ name }: { name: string }) {
 
 export function TechStackGrid({ categories }: { categories: SkillCategory[] }) {
   return (
-    <div className="mt-9 grid gap-4 lg:grid-cols-12 lg:gap-5">
+    <div className="mt-8 grid gap-5 lg:grid-cols-12 lg:gap-6">
       {categories.map(({ category, skills }) => {
         const Icon = categoriesByName[category] ?? Blocks;
         return (
           <section
             key={category}
             className={cn(
-              "rounded-3xl border bg-card p-5 sm:p-7",
+              "rounded-3xl bg-card p-5 sm:p-7 dark:border",
               category === "Languages"
                 ? "lg:col-span-4"
                 : category === "Frameworks"
@@ -142,24 +142,15 @@ export function TechStackGrid({ categories }: { categories: SkillCategory[] }) {
                   : "lg:col-span-6",
             )}
           >
-            <div className="mb-6 flex items-center gap-3">
-              <Icon
-                aria-hidden="true"
-                className="size-6 shrink-0 text-brand"
-                strokeWidth={1.9}
-              />
-              <h3 className="text-xl font-semibold tracking-[-.04em] sm:text-2xl">
-                {category}
-              </h3>
-              <span className="ml-auto font-mono text-xs text-muted-foreground">
-                {String(skills.length).padStart(2, "0")}
-              </span>
-            </div>
-            <ul className="flex flex-wrap gap-2.5">
+            <h3 className="mb-6 flex items-center gap-3 text-lg font-semibold">
+              <Icon aria-hidden="true" className="size-5 shrink-0 text-brand" />
+              {category}
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))]">
               {skills.map(({ name }) => (
                 <li
                   key={name}
-                  className="inline-flex items-center gap-2 rounded-xl border bg-background px-3 py-2 text-sm font-medium tracking-tight"
+                  className="flex items-center gap-2.5 text-sm text-muted-foreground"
                 >
                   <SkillIcon name={name} />
                   {name}

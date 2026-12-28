@@ -322,7 +322,7 @@ export function BlogViewer({ post }: BlogViewerProps) {
 
                 <h1
                   ref={titleRef}
-                  className="text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]"
+                  className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl lg:text-4xl"
                 >
                   {displayTitle}
                 </h1>

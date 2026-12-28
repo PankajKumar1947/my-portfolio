@@ -71,7 +71,7 @@ function TerminalHeader({
 }
 
 const terminalSurface =
-  "rounded-2xl border border-[#161617] bg-linear-125 from-[#29292b] to-[#19191b] text-left shadow-[0_24px_48px_-18px_rgba(0,0,0,0.28),inset_0_1px_1px_#ffffff22] dark:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.65),inset_0_1px_1px_#ffffff22]";
+  "rounded-2xl dark:border dark:border-[#161617] bg-linear-125 from-[#29292b] to-[#19191b] text-left shadow-[0_24px_48px_-18px_rgba(0,0,0,0.28),inset_0_1px_1px_#ffffff22] dark:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.65),inset_0_1px_1px_#ffffff22]";
 
 const slideLabels = ["pankaj.ts", "experience.ts", "projects.ts"];
 

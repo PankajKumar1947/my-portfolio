@@ -52,17 +52,17 @@ export function NoteCard({ note }: { note: NoteSummary }) {
     <>
       <span
         aria-hidden="true"
-        className={`relative grid h-17 w-13 shrink-0 -rotate-3 place-items-center rounded-l-sm rounded-r-lg bg-linear-to-br pl-1 text-white shadow-md ring-1 ring-black/10 ring-inset motion-safe:transition-transform group-hover:rotate-0 sm:h-20 sm:w-16 ${color}`}
+        className={`relative grid h-14 w-11 shrink-0 -rotate-3 place-items-center rounded-l-sm rounded-r-lg bg-linear-to-br pl-1 text-white shadow-md ring-1 ring-black/10 ring-inset motion-safe:transition-transform group-hover:rotate-0 sm:h-16 sm:w-13 ${color}`}
       >
         <span className="absolute inset-y-0 left-1 w-1 border-x border-l-black/15 border-r-white/25 bg-black/10" />
         <Icon size={26} strokeWidth={1.7} />
         <span className="absolute inset-x-1 bottom-0.5 h-1 rounded-r-full border-y border-black/15 bg-[#fff8ea]" />
       </span>
       <div className="min-w-0 grow">
-        <h2 className="text-lg leading-tight font-semibold tracking-[-.04em] text-balance group-hover:text-primary sm:text-[22px]">
+        <h2 className="text-base font-semibold text-balance group-hover:text-primary sm:text-lg">
           {note.title}
         </h2>
-        <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground sm:text-sm">
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground sm:text-sm">
           <span>
             {note.pageCount} {note.pageCount === 1 ? "page" : "pages"}
           </span>
@@ -82,7 +82,7 @@ export function NoteCard({ note }: { note: NoteSummary }) {
     </>
   );
   const layout =
-    "flex items-center gap-4 rounded-2xl border bg-card p-4 sm:gap-6 sm:p-6";
+    "flex items-center gap-3 rounded-2xl bg-card dark:border p-3 sm:gap-4 sm:p-4";
   return note.firstPageId ? (
     <Link
       href={`/notes/${note.slug}/${note.firstPageId}`}

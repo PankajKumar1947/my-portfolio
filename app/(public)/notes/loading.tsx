@@ -17,9 +17,9 @@ export default function NotesLoading() {
           {Array.from({ length: NOTES_BATCH_SIZE }, (_, i) => (
             <div
               key={i}
-              className="flex items-center gap-4 rounded-2xl border bg-card p-4 sm:gap-6 sm:p-6"
+              className="flex items-center gap-3 rounded-2xl bg-card dark:border p-3 sm:gap-4 sm:p-4"
             >
-              <Skeleton className="h-17 w-13 rounded-md sm:h-20 sm:w-16" />
+              <Skeleton className="h-14 w-11 rounded-md sm:h-16 sm:w-13" />
               <div className="grow space-y-3">
                 <Skeleton className="h-5 w-1/2" />
                 <Skeleton className="h-3 w-2/3" />

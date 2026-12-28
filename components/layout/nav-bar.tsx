@@ -47,13 +47,13 @@ export function Navbar() {
   }, []);
 
   return (
-    <div className="pointer-events-none sticky top-0 z-40 h-20 md:h-[90px]">
+    <div className="pointer-events-none sticky top-0 z-40 h-16 md:h-18">
       <header
         className={cn(
           "pointer-events-auto relative flex items-center bg-background/95 backdrop-blur-md motion-safe:transition-[height,translate] motion-safe:duration-200",
           mode === "top"
-            ? "h-20 md:h-[90px]"
-            : "h-16 border-b border-border/70 md:h-[72px]",
+            ? "h-16 md:h-18"
+            : "h-14 border-b border-border/70 md:h-16",
           mode === "hidden" &&
             !open &&
             "-translate-y-full has-[:focus-visible]:translate-y-0",
@@ -62,10 +62,10 @@ export function Navbar() {
         <nav className="mx-auto w-[88%] max-w-[1160px] flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-xl font-semibold tracking-[-.05em]"
+            className="flex items-center gap-2 text-lg font-semibold tracking-tight"
           >
-            <span className="grid size-9 place-items-center rounded-[10px] bg-brand text-white">
-              <Terminal size={23} strokeWidth={2.6} />
+            <span className="grid size-8 place-items-center rounded-[10px] bg-brand text-white">
+              <Terminal size={20} strokeWidth={2.6} />
             </span>
             {profile.name}
           </Link>
